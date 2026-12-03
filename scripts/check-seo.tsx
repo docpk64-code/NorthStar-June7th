@@ -139,7 +139,7 @@ await act(async () => Simulate.change(document.querySelector('.edu-search input'
 assert.equal(document.querySelectorAll('.edu-card').length, 0);
 assert(document.querySelector('.edu-empty'));
 await act(async () => (document.querySelector('.edu-empty button') as HTMLButtonElement).click());
-assert.equal(document.querySelectorAll('.edu-card').length, 6);
+assert.equal(document.querySelectorAll('.edu-card').length, articles.length);
 const originalArticle = articles[0];
 const draft = {...originalArticle, status: 'published', publishedAt: '2026-11-27', reviewedBy: undefined, reviewedAt: undefined};
 articles[0] = draft;

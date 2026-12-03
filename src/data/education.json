@@ -417,5 +417,100 @@
     ],
     "status": "published",
     "publishedAt": "2026-11-27"
+  },
+  {
+    "slug": "gum-health-and-overall-health",
+    "title": "Healthy Gums, Healthier You: Understanding the Mouth–Body Connection",
+    "summary": "Explore how gum health relates to diabetes and heart health—and what these connections mean for your daily care.",
+    "category": "Oral & General Health",
+    "lede": "Your oral health is part of your overall health. Gum disease can damage the tissues and bone supporting your teeth, and researchers continue to study how oral bacteria and inflammation interact with the rest of the body.",
+    "takeaway": "Treating gum disease protects your mouth. Daily care, regular dental visits, and coordination with your physician belong in a broader plan for your health.",
+    "sections": [
+      {
+        "heading": "What the research tells us",
+        "paragraphs": [
+          "The 2015 article “The Oral-Systemic Link: Monsters in Your Mouth” explores research connecting gum disease with conditions including cardiovascular disease, diabetes, respiratory illness, and dementia. It is an educational overview of earlier research, rather than a new clinical trial.",
+          "These connections need careful interpretation. Conditions can occur together because of shared factors such as smoking, age, and diabetes. Finding an association does not establish that one condition causes another."
+        ],
+        "sourceIndices": []
+      },
+      {
+        "heading": "Heart health: a connection with important limits",
+        "paragraphs": [
+          "The American Heart Association recognizes an association between gum disease and cardiovascular disease. Oral bacteria and inflammation may help explain the connection, but cause and effect have not been established. Researchers have also not established that treating gum disease prevents heart attacks or strokes. Dental care should accompany your physician’s recommended heart-health care."
+        ],
+        "sourceIndices": [
+          1
+        ]
+      },
+      {
+        "heading": "Diabetes and gum health affect each other",
+        "paragraphs": [
+          "Diabetes can increase the risk and severity of gum disease and slow healing. Gum disease, in turn, may make blood sugar harder to control. Tell your dental team about your diabetes and discuss your oral health with your physician so your care can be coordinated."
+        ],
+        "sourceIndices": [
+          2
+        ]
+      },
+      {
+        "heading": "Practical steps for a healthier mouth",
+        "paragraphs": [
+          "Bleeding or swollen gums, persistent bad breath, loose teeth, or discomfort when chewing deserve a dental evaluation."
+        ],
+        "items": [
+          "Brush twice daily with fluoride toothpaste and clean between your teeth regularly.",
+          "Keep professional cleaning and examination appointments.",
+          "Avoid tobacco and share your medical history and medications with your dental team."
+        ],
+        "sourceIndices": [
+          3
+        ]
+      },
+      {
+        "heading": "What this means for dental implants",
+        "paragraphs": [
+          "Implants replace missing teeth and can improve chewing and appearance. They still require daily cleaning and professional follow-up, and your overall health matters when planning treatment. An implant consultation is an opportunity to discuss your gum health, healing risks, and long-term maintenance."
+        ],
+        "sourceIndices": [
+          4
+        ]
+      },
+      {
+        "heading": "About this synopsis",
+        "paragraphs": [
+          "Based on Jamie Toop, DDS, with Rebecca Sorci, “The Oral-Systemic Link: Monsters in Your Mouth,” Inside Dentistry, October 2015, pages 80–83. This original patient summary supplements the article with current guidance from the American Heart Association, NIDCR, and FDA."
+        ],
+        "sourceIndices": []
+      }
+    ],
+    "sources": [
+      {
+        "label": "American Heart Association: Periodontal disease and atherosclerotic cardiovascular disease—key findings from the updated scientific statement",
+        "url": "https://professional.heart.org/en/science-news/periodontal-disease-and-atherosclerotic-cardiovascular-disease/top-things-to-know"
+      },
+      {
+        "label": "NIDCR: Diabetes and oral health",
+        "url": "https://www.nidcr.nih.gov/health-info/diabetes"
+      },
+      {
+        "label": "NIDCR: Periodontal (gum) disease",
+        "url": "https://www.nidcr.nih.gov/health-info/gum-disease"
+      },
+      {
+        "label": "FDA: Dental implants—what you should know",
+        "url": "https://www.fda.gov/medical-devices/dental-devices/dental-implants-what-you-should-know"
+      }
+    ],
+    "treatment": {
+      "label": "Explore dental implant care",
+      "href": "/dental-implants/"
+    },
+    "related": [
+      "diabetes-and-dental-implants",
+      "cleaning-under-an-implant-bridge",
+      "smoking-vaping-and-implant-treatment"
+    ],
+    "status": "published",
+    "publishedAt": "2026-12-03"
   }
 ]
