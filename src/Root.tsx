@@ -21,6 +21,7 @@ const IntakePage = lazy(() => import('./IntakePage'));
 const ConsentPage = lazy(() => import('./ConsentPage'));
 const HipaaPage = lazy(() => import('./HipaaPage'));
 const OfficePage = lazy(() => import('./OfficePage'));
+const AreaPage = lazy(() => import('./AreaPage'));
 const ImplantFinancingPage = lazy(() => import('./ImplantPatientPages').then(m => ({ default: m.ImplantFinancingPage })));
 const ImplantExamplesPage = lazy(() => import('./ImplantPatientPages').then(m => ({ default: m.ImplantExamplesPage })));
 
@@ -80,6 +81,13 @@ const ROUTES: Record<string, React.ReactElement> = {
   '/locations/manhattan': <OfficePage officeId="manhattan" />,
   '/locations/commack': <OfficePage officeId="commack" />,
   '/locations/brooklyn': <OfficePage officeId="brooklyn" />,
+  '/areas/smithtown': <AreaPage slug="smithtown" />,
+  '/areas/huntington': <AreaPage slug="huntington" />,
+  '/areas/dix-hills': <AreaPage slug="dix-hills" />,
+  '/areas/hauppauge': <AreaPage slug="hauppauge" />,
+  '/areas/kings-park': <AreaPage slug="kings-park" />,
+  '/areas/northport': <AreaPage slug="northport" />,
+  '/areas/melville': <AreaPage slug="melville" />,
   '/procedure/tooth-extractions': <ToothExtractionsPage />,
   '/procedure/bone-grafting': <BoneGraftingPage />,
   '/procedure/sinus-lifts': <SinusLiftsPage />,

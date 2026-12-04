@@ -31,6 +31,7 @@ const ROUTES = [
   ...educationArticles.filter(a => a.status === 'published').map(a => '/education/' + a.slug),
   '/', '/smile-preview',
   '/locations/briarwood', '/locations/manhattan', '/locations/commack', '/locations/brooklyn',
+  '/areas/smithtown', '/areas/huntington', '/areas/dix-hills', '/areas/hauppauge', '/areas/kings-park', '/areas/northport', '/areas/melville',
   '/about', '/procedures', '/dental-implants', '/full-arch', '/wisdom-teeth',
   '/implant-cost-financing', '/implant-treatment-examples',
   '/sedation', '/patient-information', '/patient-forms', '/patient-forms/hipaa', '/patient-forms/new-patient', '/patient-forms/consent/oral-surgery', '/patient-forms/consent/all-on-x', '/patient-forms/consent/subperiosteal', '/technology',

@@ -1,7 +1,9 @@
 import { EducationHome } from './components/EducationCards';
 import { SmilePrototypeInvite } from './components/FullArchPrototype';
 import './styles/beforeAfter.css';
-import LanguageSelector from './components/LanguageSelector';
+import HomeFaq from './components/HomeFaq';
+import GoogleReviewsLink from './components/GoogleReviewsLink';
+import { homeFaqs } from './data/faqs';
 import { activeLanguage } from './utils/websiteLanguage';
 import { useState } from 'react';
 import { useForm, ValidationError } from '@formspree/react';
@@ -81,7 +83,7 @@ export default function App() {
   const selected = directions[direction];
   const selectedImage = selected.image === '/about' ? doctorPhoto : selected.image === '/facial-esthetics' ? '/assets/facial-esthetics.svg' : menuItems.find(item => item.href.replace(/\/$/, '') === selected.image)?.imageSrc;
   return <div className="patient-preview journey-preview brand-preview" id="top">
-    <SEOHead title="Dental Implants in Queens, Manhattan &amp; Commack" description="Explore dental implants and full-arch treatment with Dr. Peter Kampf in Briarwood, Manhattan, and Commack. Brooklyn opens January 4, 2027." />
+    <SEOHead title="Dental Implants in Queens, Manhattan, Brooklyn &amp; Long Island" description="Dental implants and full-arch treatment with Dr. Peter Kampf in Briarwood (Queens), Manhattan, and Commack (Long Island). Brooklyn opens January 4, 2027." faqs={homeFaqs} />
     <div className="pp-contactbar"><span>Briarwood · Manhattan · Commack · Brooklyn (opening Jan 4, 2027)</span><a href="tel:6313151400">631-315-1400</a><span>Mon–Sat 9am–8pm · Sunday by appointment</span></div>
     <header className="pp-header">
       <div className="pp-nav-wrap">
@@ -98,7 +100,7 @@ export default function App() {
           <SiteLink href="/patient-forms/" onClick={() => setOpen(false)}>Patient Forms</SiteLink>
           <a href="#locations" onClick={() => setOpen(false)}>Locations</a>
           <a className="pp-button" href="#contact" onClick={() => setOpen(false)}>Request a Consultation</a>
-          <LanguageSelector />
+          
         </nav>
       </div>
     </header>
@@ -314,9 +316,11 @@ export default function App() {
       </section>
       <SmilePrototypeInvite />
       <section className="pp-journey"><div className="pp-shell"><p className="pp-eyebrow">Your first step, made simple</p><h2>Know what comes next.</h2><div className="pp-steps"><div><span>01 / CONNECT</span><h3>Tell us what you need.</h3><p>Request a consultation and choose your preferred office.</p></div><div><span>02 / UNDERSTAND</span><h3>Explore your options.</h3><p>Meet with the team for an evaluation and a discussion of your goals.</p></div><div><span>03 / PLAN</span><h3>Make an informed choice.</h3><p>Review your proposed care, timing, and fees before deciding. <SiteLink href="/implant-cost-financing/">See what your estimate can include.</SiteLink></p></div></div></div></section>
+      <HomeFaq />
+      <div className="pp-shell"><GoogleReviewsLink /></div>
       <EducationHome />
       <section className="pp-section" id="contact"><div className="pp-shell pp-contact-grid"><div><p className="pp-eyebrow">Let’s talk about your smile</p><h2>Your next chapter<br />starts here.</h2><p>Send a consultation request or call our team. We’ll contact you to discuss scheduling.</p><a className="pp-phone" href="tel:6313151400">631-315-1400</a><p>Monday–Saturday: 9am–8pm<br />Sunday: By appointment</p><div className="pp-resource-links"><SiteLink href="/patient-forms/">Patient forms →</SiteLink><SiteLink href="/patient-information/">Prepare for your visit →</SiteLink></div></div>
-        <div className="pp-form-panel"><h3>Request a consultation</h3>{activeLanguage() !== 'en' ? <SiteLink className="pp-button" href="/contact/">Open the consultation form (English)</SiteLink> : formState.succeeded ? <div role="status"><h3>Thank you for reaching out.</h3><p>Your request has been sent. Our team will contact you to discuss scheduling. Your appointment is not yet confirmed.</p></div> : <form onSubmit={handleSubmit}><div className="pp-fields"><label>First name<input name="firstName" autoComplete="given-name" required /></label><label>Last name<input name="lastName" autoComplete="family-name" required /></label></div><div className="pp-fields"><label>Email<input name="email" type="email" autoComplete="email" required /></label><label>Phone<input name="phone" type="tel" autoComplete="tel" /></label></div><label>Preferred location<select name="location" defaultValue="" required><option value="" disabled>Select an office</option>{locations.map(l=><option key={l.name}>{l.name}</option>)}<option>No preference</option></select></label><label>How can we help?<textarea name="message" rows={3} placeholder="Tell us what you would like to discuss." /></label><p className="pp-form-note">Please avoid including sensitive medical information in this form.</p><ValidationError errors={formState.errors} /><button className="pp-button" disabled={formState.submitting} type="submit">{formState.submitting ? 'Sending…' : 'Send Consultation Request'}</button><p className="pp-form-note">Submitting this form requests a callback, not a confirmed appointment.</p></form>}</div>
+        <div className="pp-form-panel"><h3>Request a consultation</h3>{activeLanguage() !== 'en' ? <SiteLink className="pp-button" href="/contact/">Open the consultation form (English)</SiteLink> : formState.succeeded ? <div role="status"><h3>Thank you for reaching out.</h3><p>Your request has been sent. Our team will contact you to discuss scheduling. Your appointment is not yet confirmed.</p></div> : <form onSubmit={handleSubmit}><div className="pp-fields"><label>First name<input name="firstName" autoComplete="given-name" required /></label><label>Last name<input name="lastName" autoComplete="family-name" required /></label></div><div className="pp-fields"><label>Email<input name="email" type="email" autoComplete="email" required /></label><label>Phone<input name="phone" type="tel" autoComplete="tel" /></label></div><label>Preferred location<select name="location" defaultValue="" required><option value="" disabled>Select an office</option>{locations.map(l=><option key={l.name}>{l.name}</option>)}<option>No preference</option></select></label><label>How can we help?<textarea name="message" rows={3} placeholder="Tell us what you would like to discuss." /></label><p className="pp-form-note">Please avoid including sensitive medical information in this form.</p><ValidationError errors={formState.errors} /><button className="pp-button" disabled={formState.submitting} type="submit">{formState.submitting ? 'Sending…' : 'Send Consultation Request'}</button><p className="pp-form-note">Submitting this form requests a callback, not a confirmed appointment. See our <SiteLink href="/patient-forms/hipaa/">Notice of Privacy Practices</SiteLink>.</p></form>}</div>
       </div></section>
       <section className="pp-locations pp-section" id="locations"><div className="pp-shell"><p className="pp-eyebrow">Close to home</p><h2>Choose your NorthStar office.</h2><div className="pp-location-grid">{locations.map(l=><div key={l.name}><h3><SiteLink href={`/locations/${l.id}/`}>{l.name} ↗</SiteLink></h3><p>{l.address}<br />{l.city}</p><a className="pp-text-link" href={'https://maps.google.com/?q='+encodeURIComponent(l.address+' '+l.city)}>Get directions ↗</a></div>)}</div><BrooklynNotice /></div></section>
     </main>
@@ -331,6 +335,7 @@ export default function App() {
           <span>© {new Date().getFullYear()} NorthStar Implant Dentistry, P.C. All rights reserved.</span>
           <SiteLink href="/education/">Facts &amp; Education</SiteLink>
           <SiteLink href="/terms/">Terms of Use &amp; IP Notice</SiteLink>
+          <SiteLink href="/patient-forms/hipaa/">Privacy Practices (HIPAA)</SiteLink>
           <a href="#top">Back to top ↑</a>
         </div>
       </div>

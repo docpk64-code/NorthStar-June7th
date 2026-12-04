@@ -1482,7 +1482,8 @@ export function ContactPage() {
                 {formState.submitting ? 'Sending…' : 'Submit Inquiry'}
               </button>
               <p style={{ color: '#5a6a7e', fontSize: '0.85rem', margin: 0 }}>
-                Your message goes directly to the NorthStar team.
+                Your message goes directly to the NorthStar team. Please avoid including sensitive medical information. See our{' '}
+                <SiteLink href="/patient-forms/hipaa/">Notice of Privacy Practices</SiteLink>.
               </p>
             </form>
           )}
