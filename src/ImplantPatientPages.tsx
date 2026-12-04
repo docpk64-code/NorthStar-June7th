@@ -1,5 +1,6 @@
 import { EducationRelated } from './components/EducationCards';
 import { PageLayout } from './PageLayout';
+import { costFinancingFaqs } from './data/faqs';
 import ImplantConsultationLinks from './components/ImplantConsultationLinks';
 import SiteLink from './components/SiteLink';
 
@@ -8,6 +9,7 @@ export function ImplantFinancingPage() {
     <PageLayout
       kicker="Patient information"
       title="Dental Implant Cost & Financing"
+      faqs={costFinancingFaqs}
       subtitle="Find out what to ask about your first visit, what goes into a treatment estimate, and how insurance and financing may help."
       description="Learn how NorthStar estimates dental implant and full-arch treatment costs, what your written estimate can include, and how to discuss insurance and financing."
       ctaLabel="Request a Consultation"
