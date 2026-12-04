@@ -17,6 +17,25 @@
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="apple-touch-icon" href="/favicon.svg" />
     <title>NorthStar Implant Dentistry | Briarwood · New York · Commack</title>
+    <script>
+      /* NorthStar hero reveal: first homepage view per session only. Skipped for
+         reduced-motion users, automated browsers (prerender, crawlers) and repeat views. */
+      (function () {
+        try {
+          var d = document.documentElement;
+          if (location.pathname !== '/' || navigator.webdriver) return;
+          if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+          if (sessionStorage.getItem('ns-reveal-seen')) return;
+          sessionStorage.setItem('ns-reveal-seen', '1');
+          d.classList.add('ns-reveal');
+          var end = function () { d.classList.remove('ns-reveal'); };
+          setTimeout(end, 1800);
+          ['pointerdown', 'keydown', 'wheel', 'touchstart'].forEach(function (e) {
+            addEventListener(e, end, { once: true, passive: true });
+          });
+        } catch (e) {}
+      })();
+    </script>
   </head>
   <body>
     <div id="root"></div>

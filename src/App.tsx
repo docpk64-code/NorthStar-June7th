@@ -110,6 +110,8 @@ export default function App() {
         <div className="nb-hero">
           <div className="nb-banner pp-shell">
             <div className="nb-emblem">
+              <span className="nb-ignite" aria-hidden="true" />
+              <span className="nb-orbit-sweep" aria-hidden="true" />
               <div className="nb-logo-window">
                 <img
                   src="/assets/homepage/northstar-celestial-logo-800.webp"
