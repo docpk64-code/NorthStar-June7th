@@ -16,6 +16,7 @@ import { offices } from './data/offices';
 import { navigate } from './Root';
 import { useForm, ValidationError } from '@formspree/react';
 import { PageLayout } from './PageLayout';
+import { dentalImplantFaqs, fullArchFaqs, wisdomTeethFaqs, sedationFaqs, boneGraftingFaqs, boneLossFaqs, failedImplantFaqs } from './data/faqs';
 import { SYNDEO_IMG, BA1_IMG, BA2_IMG, PERK_LIP_IMG, PERK_EYE_IMG } from './Hydrafacial-images';
 
 // ─── About ───────────────────────────────────────────────────────────────────
@@ -376,6 +377,7 @@ export function DentalImplantsPage() {
     <PageLayout
       kicker="Precision Restoration"
       title="Dental Implants"
+      faqs={dentalImplantFaqs}
       subtitle="Explore implant options for a missing tooth, several teeth, or a full arch in Queens, Manhattan, and Commack."
       ctaLabel="Request a Consultation"
       ctaHref="/contact/#consultation"
@@ -517,6 +519,7 @@ export function FullArchPage() {
     <PageLayout
       kicker="All-on-X and implant-supported teeth"
       title="Full-Arch Dental Implants"
+      faqs={fullArchFaqs}
       subtitle="Explore fixed implant bridges and removable implant-retained dentures for a full set of upper or lower teeth."
       description="Compare All-on-X and other full-arch dental implant options. NorthStar provides surgery and the final teeth. Consultations in Queens, Manhattan, and Commack."
       ctaLabel="Request a Consultation"
@@ -617,6 +620,7 @@ export function WisdomTeethPage() {
     <PageLayout
       kicker="Surgical Expertise"
       title="Wisdom Teeth Removal"
+      faqs={wisdomTeethFaqs}
       subtitle="Expert evaluation, comfort-focused planning, and skilled removal of symptomatic or impacted wisdom teeth."
     >
       <div className="page-section">
@@ -758,6 +762,7 @@ export function SedationPage() {
     <PageLayout
       kicker="Comfort-First Approach"
       title="Sedation Options"
+      faqs={sedationFaqs}
       subtitle="Learn how NorthStar plans for comfort during treatment and supports you through recovery."
     >
       <div className="page-section" id="treatment-comfort">
@@ -1895,6 +1900,7 @@ export function BoneGraftingPage() {
     <PageLayout
       kicker="Foundation Building"
       title="Bone & Sinus Grafting"
+      faqs={boneGraftingFaqs}
       subtitle="Building and preserving bone for dental implants with bone grafting, socket preservation, and sinus augmentation."
     >
       <div className="page-section">
@@ -2804,6 +2810,7 @@ export function CantGetImplantsPage() {
     <PageLayout
       kicker="Don't Give Up on Your Smile"
       title="Dental Implants for Severe Bone Loss"
+      faqs={boneLossFaqs}
       subtitle="If you’ve been told there isn’t enough bone for conventional implants, ask about an evaluation for grafting, remote anchorage implants, and other options."
       ctaLabel="Request a Consultation"
       ctaHref="/contact/#consultation"
@@ -4311,6 +4318,7 @@ export function BotchedSmilePage() {
     <PageLayout
       kicker="We Can Help"
       title="Failed Dental Implants & Second Opinions"
+      faqs={failedImplantFaqs}
       subtitle="Request an evaluation for a loose implant or bridge, pain around an implant, exposed components, or a restoration that no longer fits."
       ctaLabel="Request a Second Opinion"
       ctaHref="/contact/#consultation"

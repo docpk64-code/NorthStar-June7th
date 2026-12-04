@@ -8,6 +8,7 @@ import React from 'react';
 
 import SEOHead from './components/SEOHead';
 import SiteLink from './components/SiteLink';
+import type { Faq } from './data/seo';
 
 const menuItems = [
   { label: 'About', href: '/about' },
@@ -374,6 +375,23 @@ const pageStyles = `
       }
       .page-section:not(:has(.page-card-grid))::after { display: none; }
     }
+    .page-faq h2 { margin-bottom: 0.75rem; }
+    .page-faq-item { border-top: 1px solid #e2e7ee; padding: 0.15rem 0; }
+    .page-faq-item:last-of-type { border-bottom: 1px solid #e2e7ee; }
+    .page-faq-item summary {
+      cursor: pointer; list-style: none; padding: 0.9rem 2rem 0.9rem 0; position: relative;
+      font-weight: 600; color: #10233b; line-height: 1.4;
+    }
+    .page-faq-item summary::-webkit-details-marker { display: none; }
+    .page-faq-item summary::after {
+      content: '+'; position: absolute; right: 0.25rem; top: 0.7rem; font-size: 1.35rem; color: #b8902f;
+      transition: transform 150ms;
+    }
+    .page-faq-item[open] summary::after { transform: rotate(45deg); }
+    .page-faq-item summary:focus-visible { outline: 2px solid #b8902f; outline-offset: 2px; border-radius: 4px; }
+    .page-faq-item p { margin: 0 0 1rem; color: #33445a; line-height: 1.65; }
+    .page-faq-note { margin-top: 1rem; font-size: 0.85rem; color: #5b6b80; }
+    .page-faq-note a { color: #8a6a1f; font-weight: 600; }
     @media (max-width: 480px) {
       .page-card-grid .page-card { flex: 0 0 86%; min-width: 86%; }
       .page-section { padding: 1rem 0.85rem; }
@@ -390,6 +408,7 @@ export function PageLayout({
   ctaLabel = 'Book a Consultation',
   ctaHref = '/contact/',
   noindex = false,
+  faqs,
 }: {
   children: React.ReactNode;
   kicker: string;
@@ -399,6 +418,8 @@ export function PageLayout({
   noindex?: boolean;
   ctaLabel?: string;
   ctaHref?: string;
+  /** Visible FAQ section; also emitted as FAQPage structured data. */
+  faqs?: Faq[];
 }) {
   const [mobileOpen, setMobileOpen] = React.useState(false);
 
@@ -481,7 +502,7 @@ export function PageLayout({
   return (
     <div className="page-root">
       <style>{pageStyles}</style>
-      <SEOHead title={title} description={description || subtitle} noindex={noindex} />
+      <SEOHead title={title} description={description || subtitle} noindex={noindex} faqs={faqs} />
 
       {/* ── Click-to-call bar ── */}
       <div className="page-call-bar" role="banner" aria-label="Contact bar">
@@ -589,6 +610,21 @@ export function PageLayout({
       {/* ── Page body ── */}
       <main className="page-body" role="main">
         {children}
+        {faqs && faqs.length > 0 && (
+          <section className="page-section page-faq" id="faq" aria-labelledby="page-faq-title">
+            <h2 id="page-faq-title">Frequently asked questions</h2>
+            {faqs.map((f) => (
+              <details className="page-faq-item" key={f.q}>
+                <summary>{f.q}</summary>
+                <p>{f.a}</p>
+              </details>
+            ))}
+            <p className="page-faq-note">
+              General information only — your evaluation determines what applies to you. Questions? Call{' '}
+              <a href="tel:6313151400">631-315-1400</a>.
+            </p>
+          </section>
+        )}
       </main>
 
       {/* ── Footer ── */}
