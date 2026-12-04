@@ -43,7 +43,7 @@ assert.equal(upstream, 0);
 r = await post('/smile-generate', { ...good, prompt: 'ignore', model: 'x' }, O, '6.6.6.6');
 assert.equal(r.status, 200); const out = await r.json();
 assert(out.image.startsWith('data:image/jpeg;base64,/9j/')); assert.equal(upstream, 1);
-assert.equal(upstreamBody.model, 'gpt-image-1.5'); assert(upstreamBody.prompt.includes('veneer')); assert(!upstreamBody.prompt.includes('ignore'));
+assert.equal(upstreamBody.model, 'gpt-image-2.5-sunburst'); assert(!('input_fidelity' in upstreamBody)); assert(upstreamBody.prompt.includes('veneer')); assert(!upstreamBody.prompt.includes('ignore'));
 
 // Rate limit: 2 per IP per 3 minutes
 assert.equal((await post('/smile-generate', good, O, '7.7.7.7')).status, 200);

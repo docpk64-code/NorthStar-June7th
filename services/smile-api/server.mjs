@@ -69,7 +69,7 @@ export const server = createServer(async (req, res) => {
 
     const aborter = new AbortController();
     res.on('close', () => { if (!res.writableEnded) aborter.abort(); });
-    const { status, body } = await editSmile(job, { signal: aborter.signal });
+    const { status, body } = await editSmile(job, { signal: aborter.signal, includeDetail: verify });
     if (!res.writableEnded && !res.destroyed) send(res, status, body, origin);
     return;
   }

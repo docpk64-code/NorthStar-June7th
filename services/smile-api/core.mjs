@@ -45,17 +45,18 @@ const DIAGNOSTICS = {
 };
 
 /** Calls OpenAI image edits. Returns { status, body } — never upstream error text. */
-export async function editSmile({ image, treatment }, { env = process.env, fetcher = fetch, signal } = {}) {
+export async function editSmile({ image, treatment }, { env = process.env, fetcher = fetch, signal, includeDetail = false } = {}) {
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), UPSTREAM_TIMEOUT_MS);
   const cancel = () => controller.abort();
   signal?.addEventListener('abort', cancel, { once: true });
   const started = Date.now();
+  const model = env.SMILE_AI_MODEL || 'gpt-image-2.5-sunburst';
   try {
     const response = await fetcher('https://api.openai.com/v1/images/edits', {
       method: 'POST', signal: controller.signal,
       headers: { Authorization: `Bearer ${apiKey(env)}`, 'Content-Type': 'application/json' },
-      body: JSON.stringify({ model: env.SMILE_AI_MODEL || 'gpt-image-1.5', images: [{ image_url: image }], prompt: promptFor(treatment), input_fidelity: 'high', n: 1, quality: 'medium', size: '1024x1024', output_format: 'jpeg', output_compression: 85 }),
+      body: JSON.stringify({ model, images: [{ image_url: image }], prompt: promptFor(treatment), ...(model.startsWith('gpt-image-1') ? { input_fidelity: 'high' } : {}), n: 1, quality: 'medium', size: '1024x1024', output_format: 'jpeg', output_compression: 85 }),
     });
     if (!response.ok) {
       const status = response.status;
@@ -65,7 +66,9 @@ export async function editSmile({ image, treatment }, { env = process.env, fetch
       const error = status === 429 ? 'The smile service is busy or has reached its usage limit. Please try later.'
         : status === 400 ? 'This photo could not be processed. Try another clear smile photo or contact our team.'
         : 'The smile service is temporarily unavailable. Please contact our team.';
-      return { status: status === 429 ? 429 : 502, body: { diagnostic, error } };
+      // Upstream text is returned only for the sample-image test route (never for patient photos).
+      const detail = includeDetail && typeof failure?.error?.message === 'string' ? failure.error.message.slice(0, 400) : undefined;
+      return { status: status === 429 ? 429 : 502, body: { diagnostic, error, ...(detail ? { detail } : {}) } };
     }
     const result = await response.json();
     const b64 = result.data?.[0]?.b64_json;
