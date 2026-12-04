@@ -172,3 +172,30 @@ export const boneGraftingFaqs: Faq[] = [
     a: 'Materials include your own bone (autograft), processed donor bone (allograft), and other materials, chosen based on the size and location of the defect, your medical history, and treatment goals.',
   },
 ];
+
+export const homeFaqs: Faq[] = [
+  {
+    q: 'What does NorthStar Implant Dentistry do?',
+    a: 'NorthStar focuses on dental implants — single teeth, multiple teeth, and full-arch restorations — and plans and provides both the implant surgery and your final teeth. We also evaluate complex cases, including severe bone loss and failing implants.',
+  },
+  {
+    q: 'Where are your offices and what are your hours?',
+    a: `We see patients in ${OFFICES}, Monday–Saturday 9am–8pm and Sunday by appointment. A Brooklyn office at 32 Court Street opens January 4, 2027. One phone number reaches every office: ${PHONE}.`,
+  },
+  {
+    q: 'Who will I see?',
+    a: 'Implant care is led by Dr. Peter R. Kampf, DDS, a 1992 graduate of NYU College of Dentistry with a fellowship in Oral and Maxillofacial Surgery at Columbia Presbyterian Medical Center and a two-year fellowship in Implant Dentistry at Brookdale Medical Center.',
+  },
+  {
+    q: 'I was told I cannot get implants. Can you help?',
+    a: 'Possibly. Depending on your examination and 3D imaging, options may include bone grafting, zygomatic or pterygoid implants, other remote anchorage techniques, or a removable design.',
+  },
+  {
+    q: 'What will my first visit cost?',
+    a: `Call ${PHONE} before booking to confirm the consultation fee, what it covers, and whether any recommended 3D imaging is billed separately. After your evaluation, ask for a written, itemized estimate.`,
+  },
+  {
+    q: 'How will you keep me comfortable?',
+    a: 'Treatment is done with local anesthesia, and options such as nitrous oxide, oral sedation, and IV sedation are available. We explain what to expect and review recovery before you go home.',
+  },
+];

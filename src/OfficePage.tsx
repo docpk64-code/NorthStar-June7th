@@ -1,5 +1,7 @@
 import { PageLayout } from './PageLayout';
 import SiteLink from './components/SiteLink';
+import GoogleReviewsLink from './components/GoogleReviewsLink';
+import { areas, areaPath } from './data/areas';
 import { offices, officePath, mapUrl, officeConsultationPath, type OfficeId } from './data/offices';
 
 export default function OfficePage({ officeId }: { officeId: OfficeId }) {
@@ -48,6 +50,8 @@ export default function OfficePage({ officeId }: { officeId: OfficeId }) {
       </section>
       <section className="page-section office-page-section"><h2>Before your appointment</h2><p>When contacting us, mention the {office.id === 'briarwood' ? 'Briarwood' : office.id === 'commack' ? 'Commack' : 'Manhattan'} office and the reason for your visit. Have your current medication list and relevant dental records available, and ask the team which records or imaging to bring.</p><p>If your visit requires special preparation, the team will explain it when your appointment is confirmed. Review our <SiteLink href="/patient-information/">patient information</SiteLink> and <SiteLink href="/patient-forms/">patient forms</SiteLink> to get started.</p></section>
     </> : <section className="page-section office-page-section"><h2>Need an appointment before Brooklyn opens?</h2><p>Our Briarwood, Manhattan, and Commack offices are currently active. Call <a href="tel:6313151400">631-315-1400</a> to discuss which location works for you. Please confirm the office address when scheduling.</p></section>}
+    {office.id === 'commack' && <section className="page-section"><h2>Long Island communities we serve from Commack</h2><nav className="office-nav" aria-label="Communities served">{areas.map(a => <SiteLink key={a.slug} href={areaPath(a.slug)}>{a.name}</SiteLink>)}</nav></section>}
+    {!office.comingSoon && <GoogleReviewsLink />}
     <section className="page-section"><h2>Explore our other locations</h2><nav className="office-nav" aria-label="Other offices">{offices.filter(item => item.id !== office.id).map(item => <SiteLink key={item.id} href={officePath(item.id)}>{item.name}{item.comingSoon ? ' — Coming soon' : ''}</SiteLink>)}</nav></section>
   </PageLayout>;
 }

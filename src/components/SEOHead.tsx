@@ -2,6 +2,7 @@ import { useEffect } from 'react';
 import { canonicalUrl, SITE_ORIGIN } from '../utils/urls';
 
 import { offices, officePath, mapUrl } from '../data/offices';
+import { areas } from '../data/areas';
 import { OG_IMAGE, DOCTOR_ID, doctorSchema, medicalTopicFor, type Faq } from '../data/seo';
 
 export default function SEOHead({ title, description, noindex = false, faqs = [] }: { title: string; description: string; noindex?: boolean; faqs?: Faq[] }) {
@@ -53,7 +54,7 @@ export default function SEOHead({ title, description, noindex = false, faqs = []
       ...(currentOffice ? [{ '@type': 'WebPage', '@id': url + '#webpage', url, name: title, description, ...(currentOffice.comingSoon ? {} : { mainEntity: { '@id': `${SITE_ORIGIN}/locations/#${currentOffice.id}` } }) }, { '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Home', item: SITE_ORIGIN + '/' }, { '@type': 'ListItem', position: 2, name: 'Locations', item: SITE_ORIGIN + '/locations/' }, { '@type': 'ListItem', position: 3, name: currentOffice.name, item: url }] }] : []),
       ...activeOffices.map(office => ({
         '@type': 'Dentist', '@id': `${SITE_ORIGIN}/locations/#${office.id}`,
-        name: 'NorthStar Implant Dentistry', url: SITE_ORIGIN + officePath(office.id), hasMap: mapUrl(office), telephone: '+1-631-315-1400', image: OG_IMAGE.url, employee: { '@id': DOCTOR_ID },
+        name: 'NorthStar Implant Dentistry', url: SITE_ORIGIN + officePath(office.id), hasMap: mapUrl(office), telephone: '+1-631-315-1400', image: OG_IMAGE.url, employee: { '@id': DOCTOR_ID }, ...(office.id === 'commack' ? { areaServed: areas.map(a => ({ '@type': 'City', name: `${a.name}, NY` })) } : {}),
         openingHoursSpecification: [{ '@type': 'OpeningHoursSpecification', dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'], opens: '09:00', closes: '20:00' }],
         description: 'Monday–Saturday, 9am–8pm. Sunday by appointment.',
         parentOrganization: { '@id': `${SITE_ORIGIN}/#organization` },

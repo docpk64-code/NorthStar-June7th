@@ -1,4 +1,3 @@
-import LanguageSelector from './components/LanguageSelector';
 /**
  * PageLayout.tsx — Shared layout for all inner pages.
  * Uses custom navigate() instead of react-router-dom.
@@ -539,7 +538,6 @@ export function PageLayout({
             </li>
           ))}
         </ul>
-        <LanguageSelector />
         {/* Mobile hamburger */}
         <button
           className="page-nav-toggle"
@@ -669,6 +667,16 @@ export function PageLayout({
             aria-label="Terms of Use and Intellectual Property Notice"
           >
             Terms of Use
+          </SiteLink>
+          <span style={{ margin: '0 0.5rem', color: 'rgba(197,157,60,0.4)' }}>
+            ·
+          </span>
+          <SiteLink
+            className="page-footer-link"
+            href={'/patient-forms/hipaa'}
+            aria-label="Notice of Privacy Practices (HIPAA)"
+          >
+            Privacy Practices (HIPAA)
           </SiteLink>
         </p>
       </footer>

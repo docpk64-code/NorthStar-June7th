@@ -1,0 +1,12 @@
+.ns-reviews { display:flex; align-items:center; justify-content:space-between; gap:1.5rem; flex-wrap:wrap;
+  padding:1.75rem 2rem; border-radius:1.25rem; margin:1.5rem 0; }
+.ns-reviews--light { background:#fff; border:1px solid #e2e7ee; color:#10233b; }
+.ns-reviews--dark { background:#0b1a2b; border:1px solid rgba(243,211,122,.35); color:#f7efdc; }
+.ns-reviews h2 { margin:.2rem 0 .4rem; font-size:clamp(1.25rem,2.4vw,1.6rem); }
+.ns-reviews p { margin:0; line-height:1.55; }
+.ns-reviews-kicker { font-size:.75rem; letter-spacing:.14em; text-transform:uppercase; color:#b8902f; font-weight:700; }
+.ns-reviews-button { display:inline-flex; align-items:center; gap:.4rem; padding:.8rem 1.35rem; border-radius:999px;
+  background:#d4a843; color:#07111c !important; font-weight:700; text-decoration:none; white-space:nowrap; }
+.ns-reviews-button:hover { background:#e6bd5c; }
+.ns-reviews-button:focus-visible { outline:2px solid #fff; outline-offset:3px; }
+@media (max-width:600px){ .ns-reviews{ padding:1.25rem; } .ns-reviews-button{ width:100%; justify-content:center; } }
