@@ -5,6 +5,7 @@ process.env.OPENAI_API_KEY = 'sk-test-placeholder';
 process.env.SMILE_AI_ENABLED = 'true';
 process.env.SMILE_AI_PRIVACY_READY = 'true';
 process.env.SMILE_AI_TEST_ENABLED = 'true';
+process.env.SMILE_PREVIEW_ENABLED = 'false';
 
 const realFetch = globalThis.fetch;
 let upstream = 0, upstreamBody;
@@ -61,7 +62,17 @@ assert.equal((await post('/smile-verify', { treatment: 'arch', x: 1 }, O, '10.0.
 // Disabled state fails closed
 process.env.SMILE_AI_PRIVACY_READY = 'false';
 assert.equal((await post('/smile-generate', good, O, '11.0.0.1')).status, 503);
-assert.deepEqual(await (await realFetch(base + '/smile-status')).json(), { enabled: false, consentVersion: '2026-11-10' });
+assert.deepEqual(await (await realFetch(base + '/smile-status', { headers: { Origin: O } })).json(), { enabled: false, consentVersion: '2026-11-10' });
+
+// Deploy previews: blocked unless the preview switch is on; production stays off independently
+const P = 'https://deploy-preview-31--coruscating-cranachan-7269c6.netlify.app';
+assert.equal((await post('/smile-generate', good, P, '12.0.0.1')).status, 403);
+process.env.SMILE_PREVIEW_ENABLED = 'true';
+r = await realFetch(base + '/smile-status', { headers: { Origin: P } });
+assert.equal(r.headers.get('access-control-allow-origin'), P); assert.equal((await r.json()).enabled, true);
+assert.equal((await post('/smile-generate', good, P, '12.0.0.2')).status, 200);
+assert.equal((await post('/smile-generate', good, O, '12.0.0.3')).status, 503);
+assert.equal((await post('/smile-generate', good, 'https://deploy-preview-31--someone-else.netlify.app', '12.0.0.4')).status, 403);
 
 server.close();
 console.log('PASS: smile-api status, CORS, origin, consent/input validation, rate limit, verify sample-only, fail-closed.');

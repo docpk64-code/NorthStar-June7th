@@ -1,5 +1,5 @@
 import { createServer } from 'node:http';
-import { ALLOWED_ORIGIN, CONSENT_VERSION, MAX_BODY, SAMPLE_IMAGE, TREATMENTS, createLimiter, editSmile, isEnabled, testEnabled, validateInput } from './core.mjs';
+import { CONSENT_VERSION, MAX_BODY, SAMPLE_IMAGE, TREATMENTS, createLimiter, editSmile, generationEnabledFor, isAllowedOrigin, testEnabled, validateInput } from './core.mjs';
 
 const allowGenerate = createLimiter({ limit: 2, windowMs: 180_000, dailyCap: Number(process.env.SMILE_DAILY_CAP || 150) });
 const allowVerify = createLimiter({ limit: 6, windowMs: 180_000, dailyCap: 30 });
@@ -9,7 +9,7 @@ function send(res, status, body, origin) {
     'Content-Type': 'application/json', 'Cache-Control': 'no-store, private', 'X-Content-Type-Options': 'nosniff',
     'Referrer-Policy': 'no-referrer', Vary: 'Origin',
   };
-  if (origin === ALLOWED_ORIGIN) headers['Access-Control-Allow-Origin'] = ALLOWED_ORIGIN;
+  if (isAllowedOrigin(origin)) headers['Access-Control-Allow-Origin'] = origin;
   res.writeHead(status, headers);
   res.end(JSON.stringify(body));
 }
@@ -34,22 +34,22 @@ export const server = createServer(async (req, res) => {
   const path = new URL(req.url, 'http://x').pathname;
 
   if (req.method === 'OPTIONS') {
-    if (origin !== ALLOWED_ORIGIN) { res.writeHead(403); return res.end(); }
-    res.writeHead(204, { 'Access-Control-Allow-Origin': ALLOWED_ORIGIN, 'Access-Control-Allow-Methods': 'GET, POST', 'Access-Control-Allow-Headers': 'Content-Type', 'Access-Control-Max-Age': '600', Vary: 'Origin' });
+    if (!isAllowedOrigin(origin)) { res.writeHead(403); return res.end(); }
+    res.writeHead(204, { 'Access-Control-Allow-Origin': origin, 'Access-Control-Allow-Methods': 'GET, POST', 'Access-Control-Allow-Headers': 'Content-Type', 'Access-Control-Max-Age': '600', Vary: 'Origin' });
     return res.end();
   }
 
   if (path === '/smile-status') {
     if (req.method !== 'GET') return send(res, 405, { error: 'Method not allowed.' }, origin);
-    return send(res, 200, { enabled: isEnabled(), consentVersion: CONSENT_VERSION }, origin);
+    return send(res, 200, { enabled: generationEnabledFor(origin), consentVersion: CONSENT_VERSION }, origin);
   }
 
   if (path === '/smile-generate' || path === '/smile-verify') {
     if (req.method !== 'POST') return send(res, 405, { error: 'Method not allowed.' }, origin);
-    if (origin !== ALLOWED_ORIGIN) return send(res, 403, { error: 'Please use Smile Preview on the NorthStar website.' }, origin);
+    if (!isAllowedOrigin(origin)) return send(res, 403, { error: 'Please use Smile Preview on the NorthStar website.' }, origin);
     if (!String(req.headers['content-type'] || '').startsWith('application/json')) return send(res, 415, { error: 'Unsupported request format.' }, origin);
     const verify = path === '/smile-verify';
-    if (verify ? !testEnabled() : !isEnabled()) return send(res, 503, { error: verify ? 'The sample-image test is currently disabled.' : 'Personalized smile previews are not yet available.' }, origin);
+    if (verify ? !testEnabled() : !generationEnabledFor(origin)) return send(res, 503, { error: verify ? 'The sample-image test is currently disabled.' : 'Personalized smile previews are not yet available.' }, origin);
     if (!(verify ? allowVerify : allowGenerate)(clientKey(req))) return send(res, 429, { error: 'Please wait a few minutes before creating another preview.' }, origin);
 
     let input;
