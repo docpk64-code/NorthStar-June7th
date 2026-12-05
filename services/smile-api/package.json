@@ -1,0 +1,10 @@
+{
+  "name": "northstar-smile-api",
+  "private": true,
+  "version": "1.0.0",
+  "description": "NorthStar Smile Preview photo service (Google Cloud Run, under the Google Cloud BAA)",
+  "type": "module",
+  "main": "server.mjs",
+  "scripts": { "start": "node server.mjs", "test": "node test.mjs" },
+  "engines": { "node": ">=20" }
+}
