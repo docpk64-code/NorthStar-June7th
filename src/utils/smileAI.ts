@@ -1,6 +1,10 @@
 export const SMILE_CONSENT_VERSION = '2026-11-10';
-export const SMILE_STATUS_URL = '/.netlify/functions/smile-status';
-export const SMILE_GENERATE_URL = '/.netlify/functions/smile-generate';
+// Photo processing runs on Google Cloud Run (under the Google Cloud BAA), not Netlify.
+// The service decides per site origin whether personalized previews are enabled (status endpoint);
+// the live site stays in demo mode until patient generation is switched on in Cloud Run.
+const SMILE_API = ((import.meta.env?.VITE_SMILE_API_URL as string | undefined) || 'https://northstar-smile-api-151943690079.us-east4.run.app').replace(/\/+$/, '');
+export const SMILE_STATUS_URL = SMILE_API ? `${SMILE_API}/smile-status` : '/.netlify/functions/smile-status';
+export const SMILE_GENERATE_URL = SMILE_API ? `${SMILE_API}/smile-generate` : '/.netlify/functions/smile-generate';
 
 // Re-encode in the browser to strip EXIF metadata, names and GPS before transmission.
 export async function prepareSmilePhoto(url: string): Promise<string> {
