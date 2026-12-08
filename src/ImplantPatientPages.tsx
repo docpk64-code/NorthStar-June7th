@@ -17,7 +17,7 @@ export function ImplantFinancingPage() {
     >
       <section className="page-section implant-start" id="first-implant-visit" aria-labelledby="first-implant-visit-title">
         <h2 id="first-implant-visit-title">What will my first visit cost?</h2>
-        <p>Before booking, <a href="tel:6313151400">call 631-315-1400</a> to confirm the consultation fee, what it covers, and whether any recommended 3D imaging would be billed separately.</p>
+        <p className="implant-consultation-fee"><strong>$199 total</strong> includes your consultation and CBCT scan.</p><p>Call <a href="tel:6313151400">631-315-1400</a> or request a consultation to choose your office. Treatment fees are quoted separately after your evaluation.</p>
         <p>Bring the questions you most want answered. At the evaluation, we’ll talk about what’s getting in the way of eating or smiling, review your oral health, and explain which options may fit. You can ask about temporary teeth, how many visits to plan for, and what information we still need to prepare a written estimate.</p>
       </section>
       <section className="page-section implant-start">

@@ -38,3 +38,9 @@
 [functions]
   directory = "netlify/functions"
   node_bundler = "esbuild"
+
+# These filenames contain a content hash, so unchanged photographs can be reused.
+[[headers]]
+  for = "/assets/content/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
