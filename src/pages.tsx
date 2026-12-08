@@ -823,7 +823,7 @@ export function SedationPage() {
 
       <section className="page-section" aria-labelledby="sedation-level-title">
         <p className="page-kicker">Know what to expect</p>
-        <h2 id="sedation-level-title">Understanding your sedation level</h2>
+        <h2 id="sedation-level-title" style={{ scrollMarginTop: '8rem' }}>Understanding your sedation level</h2>
         <p>Ask which level is planned, who will administer and monitor it, and where your care will take place.</p>
         <div className="page-card-grid">
           <div className="page-card"><h3>Moderate sedation</h3><p>You are relaxed or sleepy and can respond to speech or touch.</p></div>
@@ -4282,7 +4282,7 @@ export function CantGetImplantsPage() {
 
       <section className="page-section" aria-labelledby="advanced-implant-choices-title">
         <p className="page-kicker">An informed decision</p>
-        <h2 id="advanced-implant-choices-title">Understand your options before choosing.</h2>
+        <h2 id="advanced-implant-choices-title" style={{ scrollMarginTop: '8rem' }}>Understand your options before choosing.</h2>
         <p>Advanced implants may offer another path when bone is limited. The right choice depends on your anatomy, health, goals, and willingness to maintain the restoration.</p>
         <div className="page-card-grid">
           <div className="page-card"><h3>Your evaluation</h3><p>Examination and CBCT imaging help assess bone, sinus health, previous treatment, and the space needed for your final teeth.</p></div>
