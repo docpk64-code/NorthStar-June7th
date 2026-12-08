@@ -1,3 +1,4 @@
+import AdvancedImplantIllustration from './components/AdvancedImplantIllustration';
 import BoneGraftingVideo from './components/BoneGraftingVideo';
 import ProcedureTreatments from './components/ProcedureTreatments';
 import { EducationRelated } from './components/EducationCards';
@@ -76,19 +77,17 @@ export function AboutPage() {
               Dentistry, 1992
             </li>
             <li>
-              Post-Doctoral Fellow & Resident, Oral Surgery and Hospital
-              Dentistry — Columbia Presbyterian Medical Center
-              (NewYork-Presbyterian / Columbia University Irving Medical Center)
+              One-year fellowship in Oral and Maxillofacial Surgery —
+              Columbia Presbyterian Hospital, New York
             </li>
             <li>
-              Advanced Surgical Training, Dental Implants, Bone Grafting & Full
-              Mouth Reconstruction — Brookdale Medical Center, Brooklyn, New
-              York
+              Two-year fellowship in Implant Dentistry — Brookdale Medical
+              Center, Brooklyn, New York
             </li>
           </ul>
 
           <p style={{ fontWeight: 700, marginTop: '1rem' }}>
-            🔬 Clinical Specialties & Interests
+            🔬 Clinical Focus & Interests
           </p>
           <ul>
             <li>
@@ -778,7 +777,7 @@ export function SedationPage() {
           manage discomfort, and when to call the office for help.
         </p>
         <p>
-          Sedation is recommended for patients who experience dental anxiety or
+          Sedation may be considered for patients who experience dental anxiety or
           fear, patients undergoing lengthy or complex surgical procedures,
           patients with a strong gag reflex, patients who have had difficult
           experiences with dental care in the past, and patients who simply
@@ -804,11 +803,11 @@ export function SedationPage() {
             },
             {
               title: 'Oral Sedation',
-              body: 'Oral sedation involves taking a prescription medication — typically a benzodiazepine such as triazolam or diazepam — approximately one hour before your procedure. The medication produces a moderate level of relaxation and drowsiness, and many patients have little memory of the procedure afterward. A responsible adult must accompany you to and from your appointment when oral sedation is used.',
+              body: 'Oral sedation uses prescribed medication to help you relax. The medicine, timing, and intended sedation level are selected for your needs. Follow your team’s instructions and arrange for a responsible adult to accompany you home.',
             },
             {
               title: 'IV Sedation',
-              body: 'Intravenous (IV) sedation delivers sedative medication directly into the bloodstream through a small catheter placed in the arm. It produces a deep state of relaxation in which most patients have little to no awareness or memory of the procedure — sometimes described as being "asleep" even though you are technically conscious and breathing on your own. IV sedation is ideal for complex surgeries, highly anxious patients, and full-arch procedures. A responsible adult must drive you home afterward.',
+              body: 'IV describes how medication is given. Your sedation level determines your awareness and monitoring needs. You may receive moderate or deep sedation depending on your assessment and plan. Your team will explain the intended level, monitoring, and recovery requirements. A responsible adult must accompany you home afterward.',
             },
             {
               title: 'General Anesthesia',
@@ -822,6 +821,18 @@ export function SedationPage() {
           ))}
         </div>
       </div>
+
+      <section className="page-section" aria-labelledby="sedation-level-title">
+        <p className="page-kicker">Know what to expect</p>
+        <h2 id="sedation-level-title" style={{ scrollMarginTop: '8rem' }}>Understanding your sedation level</h2>
+        <p>Ask which level is planned, who will administer and monitor it, and where your care will take place.</p>
+        <div className="page-card-grid">
+          <div className="page-card"><h3>Moderate sedation</h3><p>You are relaxed or sleepy and can respond to speech or touch.</p></div>
+          <div className="page-card"><h3>Deep sedation</h3><p>You are harder to wake and may need help maintaining your breathing.</p></div>
+          <div className="page-card"><h3>General anesthesia</h3><p>You are unconscious. Your anesthesia team manages your breathing and monitors you throughout treatment.</p></div>
+        </div>
+        <p>Learn more: <a href="https://medlineplus.gov/anesthesia.html" target="_blank" rel="noopener noreferrer">NIH overview of anesthesia</a> and <a href="https://www.op.nysed.gov/professions/dentists/dental-anesthesia-sedation-certification" target="_blank" rel="noopener noreferrer">New York dental anesthesia certification</a>.</p>
+      </section>
 
       <div className="page-section">
         <p className="page-kicker">Safety</p>
@@ -843,7 +854,7 @@ export function SedationPage() {
           and effectiveness. Our team will provide you with detailed
           pre-operative instructions — including fasting guidelines and
           medication adjustments — to ensure your procedure proceeds safely.
-          Your comfort and safety are never compromised.
+          Your team will explain the benefits, risks, and alternatives before you decide.
         </p>
       </div>
 
@@ -2864,213 +2875,7 @@ export function CantGetImplantsPage() {
       <div className="page-section">
         <p className="page-kicker">Technique 1 of 6</p>
         <h2>Zygomatic Implants</h2>
-        <svg
-          width="100%"
-          viewBox="0 0 680 300"
-          role="img"
-          style={{
-            display: 'block',
-            margin: '1rem 0',
-            maxWidth: '100%',
-            overflowX: 'hidden' as const,
-          }}
-        >
-          <title>Zygomatic implant cross-section</title>
-          <desc>
-            Long implant bypassing the deficient upper jaw and anchoring into
-            the dense cheekbone.
-          </desc>
-          <defs>
-            <marker
-              id="a1"
-              viewBox="0 0 10 10"
-              refX="8"
-              refY="5"
-              markerWidth="6"
-              markerHeight="6"
-              orient="auto-start-reverse"
-            >
-              <path
-                d="M2 1L8 5L2 9"
-                fill="none"
-                stroke="context-stroke"
-                strokeWidth="1.5"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              />
-            </marker>
-          </defs>
-          <ellipse
-            cx="280"
-            cy="110"
-            rx="140"
-            ry="90"
-            fill="none"
-            stroke="rgba(197,157,60,0.3)"
-            strokeWidth="1.5"
-          />
-          <ellipse
-            cx="270"
-            cy="140"
-            rx="55"
-            ry="38"
-            fill="rgba(100,160,220,0.1)"
-            stroke="rgba(100,160,220,0.3)"
-            strokeWidth="1"
-            strokeDasharray="4 3"
-          />
-          <text
-            x="270"
-            y="144"
-            textAnchor="middle"
-            style={{
-              fontSize: '11px',
-              fill: 'rgba(100,160,220,0.8)',
-              fontFamily: 'sans-serif',
-            }}
-          >
-            Maxillary sinus
-          </text>
-          <rect
-            x="180"
-            y="185"
-            width="200"
-            height="16"
-            rx="6"
-            fill="rgba(197,157,60,0.15)"
-            stroke="rgba(197,157,60,0.4)"
-            strokeWidth="1"
-          />
-          <text
-            x="280"
-            y="197"
-            textAnchor="middle"
-            style={{
-              fontSize: '10px',
-              fill: 'rgba(197,157,60,0.8)',
-              fontFamily: 'sans-serif',
-            }}
-          >
-            Severely resorbed ridge
-          </text>
-          <ellipse
-            cx="390"
-            cy="118"
-            rx="52"
-            ry="30"
-            fill="rgba(197,157,60,0.2)"
-            stroke="rgba(197,157,60,0.5)"
-            strokeWidth="1.5"
-          />
-          <text
-            x="390"
-            y="122"
-            textAnchor="middle"
-            style={{
-              fontSize: '11px',
-              fill: 'rgba(197,157,60,0.9)',
-              fontFamily: 'sans-serif',
-            }}
-          >
-            Zygoma (cheekbone)
-          </text>
-          <line
-            x1="242"
-            y1="195"
-            x2="366"
-            y2="110"
-            stroke="#c59d3c"
-            strokeWidth="6"
-            strokeLinecap="round"
-          />
-          <line
-            x1="242"
-            y1="195"
-            x2="366"
-            y2="110"
-            stroke="rgba(255,255,255,0.25)"
-            strokeWidth="2.5"
-            strokeLinecap="round"
-          />
-          <rect x="226" y="201" width="32" height="16" rx="5" fill="#c59d3c" />
-          <text
-            x="242"
-            y="213"
-            textAnchor="middle"
-            style={{
-              fontSize: '10px',
-              fill: '#07111c',
-              fontFamily: 'sans-serif',
-              fontWeight: '600',
-            }}
-          >
-            Crown
-          </text>
-          <line
-            x1="368"
-            y1="110"
-            x2="460"
-            y2="75"
-            stroke="rgba(197,157,60,0.4)"
-            strokeWidth="0.5"
-            strokeDasharray="3 3"
-          />
-          <text
-            x="465"
-            y="73"
-            style={{
-              fontSize: '12px',
-              fill: 'rgba(197,157,60,0.9)',
-              fontFamily: 'sans-serif',
-            }}
-          >
-            Anchors in zygoma
-          </text>
-          <text
-            x="465"
-            y="88"
-            style={{
-              fontSize: '11px',
-              fill: 'rgba(197,157,60,0.7)',
-              fontFamily: 'sans-serif',
-            }}
-          >
-            bypasses sinus entirely
-          </text>
-          <line
-            x1="240"
-            y1="195"
-            x2="130"
-            y2="235"
-            stroke="rgba(197,157,60,0.4)"
-            strokeWidth="0.5"
-            strokeDasharray="3 3"
-          />
-          <text
-            x="125"
-            y="234"
-            textAnchor="end"
-            style={{
-              fontSize: '11px',
-              fill: 'rgba(197,157,60,0.9)',
-              fontFamily: 'sans-serif',
-            }}
-          >
-            45–55mm length
-          </text>
-          <text
-            x="125"
-            y="248"
-            textAnchor="end"
-            style={{
-              fontSize: '10px',
-              fill: 'rgba(197,157,60,0.7)',
-              fontFamily: 'sans-serif',
-            }}
-          >
-            same-day teeth possible
-          </text>
-        </svg>
+        <AdvancedImplantIllustration technique="zygomatic" />
         <p>
           Zygomatic implants are long titanium implants — typically 35–55mm —
           that bypass the deficient upper jawbone entirely and anchor instead
@@ -3087,206 +2892,7 @@ export function CantGetImplantsPage() {
       <div className="page-section">
         <p className="page-kicker">Technique 2 of 6</p>
         <h2>Pterygoid Implants</h2>
-        <svg
-          width="100%"
-          viewBox="0 0 680 270"
-          role="img"
-          style={{
-            display: 'block',
-            margin: '1rem 0',
-            maxWidth: '100%',
-            overflowX: 'hidden' as const,
-          }}
-        >
-          <title>Pterygoid implant cross-section</title>
-          <desc>
-            Implant angled posteriorly past the sinus to anchor in the dense
-            pterygoid plates behind the upper jaw.
-          </desc>
-          <defs>
-            <marker
-              id="a2"
-              viewBox="0 0 10 10"
-              refX="8"
-              refY="5"
-              markerWidth="6"
-              markerHeight="6"
-              orient="auto-start-reverse"
-            >
-              <path
-                d="M2 1L8 5L2 9"
-                fill="none"
-                stroke="context-stroke"
-                strokeWidth="1.5"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              />
-            </marker>
-          </defs>
-          <rect
-            x="150"
-            y="155"
-            width="250"
-            height="16"
-            rx="6"
-            fill="rgba(197,157,60,0.15)"
-            stroke="rgba(197,157,60,0.4)"
-            strokeWidth="1"
-          />
-          <text
-            x="275"
-            y="167"
-            textAnchor="middle"
-            style={{
-              fontSize: '10px',
-              fill: 'rgba(197,157,60,0.8)',
-              fontFamily: 'sans-serif',
-            }}
-          >
-            Atrophic upper jaw (maxilla)
-          </text>
-          <ellipse
-            cx="270"
-            cy="120"
-            rx="80"
-            ry="45"
-            fill="rgba(100,160,220,0.08)"
-            stroke="rgba(100,160,220,0.25)"
-            strokeWidth="1"
-            strokeDasharray="4 3"
-          />
-          <text
-            x="250"
-            y="124"
-            textAnchor="middle"
-            style={{
-              fontSize: '10px',
-              fill: 'rgba(100,160,220,0.7)',
-              fontFamily: 'sans-serif',
-            }}
-          >
-            Maxillary sinus
-          </text>
-          <rect
-            x="400"
-            y="108"
-            width="55"
-            height="85"
-            rx="8"
-            fill="rgba(197,157,60,0.22)"
-            stroke="rgba(197,157,60,0.55)"
-            strokeWidth="1.5"
-          />
-          <text
-            x="427"
-            y="148"
-            textAnchor="middle"
-            style={{
-              fontSize: '10px',
-              fill: 'rgba(197,157,60,0.9)',
-              fontFamily: 'sans-serif',
-            }}
-          >
-            Pterygoid
-          </text>
-          <text
-            x="427"
-            y="160"
-            textAnchor="middle"
-            style={{
-              fontSize: '10px',
-              fill: 'rgba(197,157,60,0.9)',
-              fontFamily: 'sans-serif',
-            }}
-          >
-            plates
-          </text>
-          <line
-            x1="290"
-            y1="163"
-            x2="412"
-            y2="130"
-            stroke="#c59d3c"
-            strokeWidth="6"
-            strokeLinecap="round"
-          />
-          <line
-            x1="290"
-            y1="163"
-            x2="412"
-            y2="130"
-            stroke="rgba(255,255,255,0.25)"
-            strokeWidth="2.5"
-            strokeLinecap="round"
-          />
-          <rect x="274" y="169" width="32" height="16" rx="5" fill="#c59d3c" />
-          <text
-            x="290"
-            y="181"
-            textAnchor="middle"
-            style={{
-              fontSize: '10px',
-              fill: '#07111c',
-              fontFamily: 'sans-serif',
-              fontWeight: '600',
-            }}
-          >
-            Crown
-          </text>
-          <line
-            x1="414"
-            y1="130"
-            x2="500"
-            y2="90"
-            stroke="rgba(197,157,60,0.4)"
-            strokeWidth="0.5"
-            strokeDasharray="3 3"
-          />
-          <text
-            x="505"
-            y="88"
-            style={{
-              fontSize: '12px',
-              fill: 'rgba(197,157,60,0.9)',
-              fontFamily: 'sans-serif',
-            }}
-          >
-            Dense pterygoid bone
-          </text>
-          <text
-            x="505"
-            y="103"
-            style={{
-              fontSize: '11px',
-              fill: 'rgba(197,157,60,0.7)',
-              fontFamily: 'sans-serif',
-            }}
-          >
-            posterior anchorage
-          </text>
-          <text
-            x="80"
-            y="100"
-            style={{
-              fontSize: '11px',
-              fill: 'rgba(197,157,60,0.9)',
-              fontFamily: 'sans-serif',
-            }}
-          >
-            Steep posterior angle
-          </text>
-          <text
-            x="80"
-            y="115"
-            style={{
-              fontSize: '10px',
-              fill: 'rgba(197,157,60,0.7)',
-              fontFamily: 'sans-serif',
-            }}
-          >
-            no sinus grafting needed
-          </text>
-        </svg>
+        <AdvancedImplantIllustration technique="pterygoid" />
         <p>
           Pterygoid implants are placed at a steep posterior angle, passing
           through the tuberosity of the upper jaw and anchoring deep into the
@@ -3295,224 +2901,15 @@ export function CantGetImplantsPage() {
           Often used bilaterally in combination with anterior or zygomatic
           implants, pterygoid implants are a key component of comprehensive
           full-arch rehabilitation for patients with severely atrophic upper
-          jaws. They eliminate the need for posterior sinus grafting and allow
-          immediate loading in qualifying cases.
+          jaws. They may reduce the need for posterior sinus grafting in selected
+          cases. Grafting and the timing of teeth depend on the individual plan.
         </p>
       </div>
 
       <div className="page-section">
         <p className="page-kicker">Technique 3 of 6</p>
         <h2>Trans-Nasal Implants</h2>
-        <svg
-          width="100%"
-          viewBox="0 0 680 290"
-          role="img"
-          style={{
-            display: 'block',
-            margin: '1rem 0',
-            maxWidth: '100%',
-            overflowX: 'hidden' as const,
-          }}
-        >
-          <title>Trans-nasal implant cross-section</title>
-          <desc>
-            Implant passing through the nasal cavity and anchoring in the
-            frontal process of the maxilla near the nasal floor.
-          </desc>
-          <defs>
-            <marker
-              id="a3"
-              viewBox="0 0 10 10"
-              refX="8"
-              refY="5"
-              markerWidth="6"
-              markerHeight="6"
-              orient="auto-start-reverse"
-            >
-              <path
-                d="M2 1L8 5L2 9"
-                fill="none"
-                stroke="context-stroke"
-                strokeWidth="1.5"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              />
-            </marker>
-          </defs>
-          <ellipse
-            cx="290"
-            cy="130"
-            rx="72"
-            ry="56"
-            fill="rgba(100,160,220,0.1)"
-            stroke="rgba(100,160,220,0.35)"
-            strokeWidth="1.5"
-            strokeDasharray="5 3"
-          />
-          <text
-            x="290"
-            y="134"
-            textAnchor="middle"
-            style={{
-              fontSize: '11px',
-              fill: 'rgba(100,160,220,0.8)',
-              fontFamily: 'sans-serif',
-            }}
-          >
-            Nasal cavity
-          </text>
-          <rect
-            x="185"
-            y="178"
-            width="210"
-            height="16"
-            rx="6"
-            fill="rgba(197,157,60,0.15)"
-            stroke="rgba(197,157,60,0.4)"
-            strokeWidth="1"
-          />
-          <text
-            x="290"
-            y="190"
-            textAnchor="middle"
-            style={{
-              fontSize: '10px',
-              fill: 'rgba(197,157,60,0.8)',
-              fontFamily: 'sans-serif',
-            }}
-          >
-            Severely atrophic premaxilla
-          </text>
-          <ellipse
-            cx="218"
-            cy="100"
-            rx="30"
-            ry="20"
-            fill="rgba(197,157,60,0.25)"
-            stroke="rgba(197,157,60,0.55)"
-            strokeWidth="1.5"
-          />
-          <text
-            x="218"
-            y="104"
-            textAnchor="middle"
-            style={{
-              fontSize: '9px',
-              fill: 'rgba(197,157,60,0.9)',
-              fontFamily: 'sans-serif',
-            }}
-          >
-            Frontal process
-          </text>
-          <text
-            x="218"
-            y="116"
-            textAnchor="middle"
-            style={{
-              fontSize: '9px',
-              fill: 'rgba(197,157,60,0.7)',
-              fontFamily: 'sans-serif',
-            }}
-          >
-            (nasal wall bone)
-          </text>
-          <line
-            x1="266"
-            y1="183"
-            x2="228"
-            y2="108"
-            stroke="#c59d3c"
-            strokeWidth="6"
-            strokeLinecap="round"
-          />
-          <line
-            x1="266"
-            y1="183"
-            x2="228"
-            y2="108"
-            stroke="rgba(255,255,255,0.25)"
-            strokeWidth="2.5"
-            strokeLinecap="round"
-          />
-          <rect x="250" y="189" width="32" height="16" rx="5" fill="#c59d3c" />
-          <text
-            x="266"
-            y="201"
-            textAnchor="middle"
-            style={{
-              fontSize: '10px',
-              fill: '#07111c',
-              fontFamily: 'sans-serif',
-              fontWeight: '600',
-            }}
-          >
-            Crown
-          </text>
-          <line
-            x1="225"
-            y1="97"
-            x2="130"
-            y2="55"
-            stroke="rgba(197,157,60,0.4)"
-            strokeWidth="0.5"
-            strokeDasharray="3 3"
-          />
-          <text
-            x="125"
-            y="52"
-            textAnchor="end"
-            style={{
-              fontSize: '11px',
-              fill: 'rgba(197,157,60,0.9)',
-              fontFamily: 'sans-serif',
-            }}
-          >
-            3–5mm apical anchorage
-          </text>
-          <text
-            x="125"
-            y="66"
-            textAnchor="end"
-            style={{
-              fontSize: '10px',
-              fill: 'rgba(197,157,60,0.7)',
-              fontFamily: 'sans-serif',
-            }}
-          >
-            in nasal wall bone
-          </text>
-          <line
-            x1="268"
-            y1="185"
-            x2="460"
-            y2="235"
-            stroke="rgba(197,157,60,0.4)"
-            strokeWidth="0.5"
-            strokeDasharray="3 3"
-          />
-          <text
-            x="465"
-            y="238"
-            style={{
-              fontSize: '11px',
-              fill: 'rgba(197,157,60,0.9)',
-              fontFamily: 'sans-serif',
-            }}
-          >
-            22–25mm implant
-          </text>
-          <text
-            x="465"
-            y="252"
-            style={{
-              fontSize: '10px',
-              fill: 'rgba(197,157,60,0.7)',
-              fontFamily: 'sans-serif',
-            }}
-          >
-            traverses nasal cavity
-          </text>
-        </svg>
+        <AdvancedImplantIllustration technique="transnasal" />
         <p>
           Trans-nasal implants are a recently developed technique for the
           severely atrophic premaxilla — the front portion of the upper jaw —
@@ -3530,234 +2927,7 @@ export function CantGetImplantsPage() {
       <div className="page-section">
         <p className="page-kicker">Technique 4 of 6</p>
         <h2>Trans-Sinus / Tuberosity Implants</h2>
-        <svg
-          width="100%"
-          viewBox="0 0 680 285"
-          role="img"
-          style={{
-            display: 'block',
-            margin: '1rem 0',
-            maxWidth: '100%',
-            overflowX: 'hidden' as const,
-          }}
-        >
-          <title>Trans-sinus implant cross-section</title>
-          <desc>
-            Implant angled mesially from the ridge crest, traversing the
-            maxillary sinus and achieving double bicortical anchorage at the
-            nasal wall.
-          </desc>
-          <defs>
-            <marker
-              id="a4"
-              viewBox="0 0 10 10"
-              refX="8"
-              refY="5"
-              markerWidth="6"
-              markerHeight="6"
-              orient="auto-start-reverse"
-            >
-              <path
-                d="M2 1L8 5L2 9"
-                fill="none"
-                stroke="context-stroke"
-                strokeWidth="1.5"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              />
-            </marker>
-          </defs>
-          <ellipse
-            cx="280"
-            cy="128"
-            rx="100"
-            ry="70"
-            fill="rgba(100,160,220,0.1)"
-            stroke="rgba(100,160,220,0.35)"
-            strokeWidth="1.5"
-            strokeDasharray="5 3"
-          />
-          <text
-            x="280"
-            y="132"
-            textAnchor="middle"
-            style={{
-              fontSize: '12px',
-              fill: 'rgba(100,160,220,0.8)',
-              fontFamily: 'sans-serif',
-            }}
-          >
-            Maxillary sinus
-          </text>
-          <rect
-            x="162"
-            y="84"
-            width="22"
-            height="86"
-            rx="5"
-            fill="rgba(197,157,60,0.25)"
-            stroke="rgba(197,157,60,0.55)"
-            strokeWidth="1.5"
-          />
-          <text
-            x="152"
-            y="130"
-            textAnchor="middle"
-            style={{
-              fontSize: '9px',
-              fill: 'rgba(197,157,60,0.9)',
-              fontFamily: 'sans-serif',
-              transform: 'rotate(-90deg)',
-              transformOrigin: '152px 130px',
-            }}
-          >
-            Nasal wall
-          </text>
-          <rect
-            x="160"
-            y="188"
-            width="240"
-            height="16"
-            rx="6"
-            fill="rgba(197,157,60,0.15)"
-            stroke="rgba(197,157,60,0.4)"
-            strokeWidth="1"
-          />
-          <text
-            x="280"
-            y="200"
-            textAnchor="middle"
-            style={{
-              fontSize: '10px',
-              fill: 'rgba(197,157,60,0.8)',
-              fontFamily: 'sans-serif',
-            }}
-          >
-            Ridge crest (insufficient bone)
-          </text>
-          <line
-            x1="328"
-            y1="194"
-            x2="190"
-            y2="110"
-            stroke="#c59d3c"
-            strokeWidth="6"
-            strokeLinecap="round"
-          />
-          <line
-            x1="328"
-            y1="194"
-            x2="190"
-            y2="110"
-            stroke="rgba(255,255,255,0.25)"
-            strokeWidth="2.5"
-            strokeLinecap="round"
-          />
-          <circle
-            cx="328"
-            cy="194"
-            r="5"
-            fill="#c59d3c"
-            stroke="white"
-            strokeWidth="1.5"
-          />
-          <circle
-            cx="190"
-            cy="110"
-            r="5"
-            fill="#c59d3c"
-            stroke="white"
-            strokeWidth="1.5"
-          />
-          <ellipse
-            cx="258"
-            cy="153"
-            rx="28"
-            ry="17"
-            fill="rgba(197,157,60,0.12)"
-            stroke="rgba(197,157,60,0.3)"
-            strokeWidth="1"
-            strokeDasharray="3 2"
-          />
-          <text
-            x="258"
-            y="157"
-            textAnchor="middle"
-            style={{
-              fontSize: '9px',
-              fill: 'rgba(197,157,60,0.7)',
-              fontFamily: 'sans-serif',
-            }}
-          >
-            Graft in sinus
-          </text>
-          <rect x="312" y="200" width="32" height="16" rx="5" fill="#c59d3c" />
-          <text
-            x="328"
-            y="212"
-            textAnchor="middle"
-            style={{
-              fontSize: '10px',
-              fill: '#07111c',
-              fontFamily: 'sans-serif',
-              fontWeight: '600',
-            }}
-          >
-            Crown
-          </text>
-          <line
-            x1="190"
-            y1="108"
-            x2="90"
-            y2="65"
-            stroke="rgba(197,157,60,0.4)"
-            strokeWidth="0.5"
-            strokeDasharray="3 3"
-          />
-          <text
-            x="85"
-            y="62"
-            textAnchor="end"
-            style={{
-              fontSize: '11px',
-              fill: 'rgba(197,157,60,0.9)',
-              fontFamily: 'sans-serif',
-            }}
-          >
-            Nasal wall cortex
-          </text>
-          <line
-            x1="330"
-            y1="194"
-            x2="480"
-            y2="238"
-            stroke="rgba(197,157,60,0.4)"
-            strokeWidth="0.5"
-            strokeDasharray="3 3"
-          />
-          <text
-            x="485"
-            y="241"
-            style={{
-              fontSize: '11px',
-              fill: 'rgba(197,157,60,0.9)',
-              fontFamily: 'sans-serif',
-            }}
-          >
-            Double bicortical
-          </text>
-          <text
-            x="485"
-            y="255"
-            style={{
-              fontSize: '10px',
-              fill: 'rgba(197,157,60,0.7)',
-              fontFamily: 'sans-serif',
-            }}
-          >
-            anchorage (20–25mm)
-          </text>
-        </svg>
+        <AdvancedImplantIllustration technique="transsinus" />
         <p>
           Trans-sinus implants are placed at the ridge crest and angled
           mesially, passing through the maxillary sinus and anchoring
@@ -3776,219 +2946,7 @@ export function CantGetImplantsPage() {
       <div className="page-section">
         <p className="page-kicker">Technique 5 of 6</p>
         <h2>Sub-Periosteal Implants</h2>
-        <svg
-          width="100%"
-          viewBox="0 0 680 250"
-          role="img"
-          style={{
-            display: 'block',
-            margin: '1rem 0',
-            maxWidth: '100%',
-            overflowX: 'hidden' as const,
-          }}
-        >
-          <title>Sub-periosteal implant cross-section</title>
-          <desc>
-            Custom-fabricated titanium framework resting on the jawbone surface
-            beneath the gum, with abutment posts supporting crowns above.
-          </desc>
-          <defs>
-            <marker
-              id="a5"
-              viewBox="0 0 10 10"
-              refX="8"
-              refY="5"
-              markerWidth="6"
-              markerHeight="6"
-              orient="auto-start-reverse"
-            >
-              <path
-                d="M2 1L8 5L2 9"
-                fill="none"
-                stroke="context-stroke"
-                strokeWidth="1.5"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              />
-            </marker>
-          </defs>
-          <rect
-            x="120"
-            y="158"
-            width="360"
-            height="42"
-            rx="10"
-            fill="rgba(197,157,60,0.18)"
-            stroke="rgba(197,157,60,0.5)"
-            strokeWidth="1.5"
-          />
-          <text
-            x="300"
-            y="182"
-            textAnchor="middle"
-            style={{
-              fontSize: '11px',
-              fill: 'rgba(197,157,60,0.9)',
-              fontFamily: 'sans-serif',
-            }}
-          >
-            Severely resorbed jawbone
-          </text>
-          <rect
-            x="110"
-            y="136"
-            width="380"
-            height="24"
-            rx="8"
-            fill="rgba(220,140,140,0.15)"
-            stroke="rgba(220,140,140,0.3)"
-            strokeWidth="1"
-          />
-          <text
-            x="300"
-            y="151"
-            textAnchor="middle"
-            style={{
-              fontSize: '10px',
-              fill: 'rgba(220,140,140,0.85)',
-              fontFamily: 'sans-serif',
-            }}
-          >
-            Gum tissue
-          </text>
-          <rect
-            x="130"
-            y="141"
-            width="340"
-            height="18"
-            rx="5"
-            fill="rgba(197,157,60,0.32)"
-            stroke="#c59d3c"
-            strokeWidth="2"
-          />
-          <text
-            x="300"
-            y="153"
-            textAnchor="middle"
-            style={{
-              fontSize: '10px',
-              fill: 'rgba(197,157,60,0.9)',
-              fontFamily: 'sans-serif',
-              fontWeight: '600',
-            }}
-          >
-            3D custom framework — sits on bone surface
-          </text>
-          <rect x="194" y="110" width="12" height="33" rx="3" fill="#c59d3c" />
-          <rect x="294" y="110" width="12" height="33" rx="3" fill="#c59d3c" />
-          <rect x="394" y="110" width="12" height="33" rx="3" fill="#c59d3c" />
-          <rect x="178" y="94" width="44" height="18" rx="5" fill="#c59d3c" />
-          <rect x="278" y="94" width="44" height="18" rx="5" fill="#c59d3c" />
-          <rect x="378" y="94" width="44" height="18" rx="5" fill="#c59d3c" />
-          <text
-            x="200"
-            y="106"
-            textAnchor="middle"
-            style={{
-              fontSize: '9px',
-              fill: '#07111c',
-              fontFamily: 'sans-serif',
-              fontWeight: '600',
-            }}
-          >
-            Crown
-          </text>
-          <text
-            x="300"
-            y="106"
-            textAnchor="middle"
-            style={{
-              fontSize: '9px',
-              fill: '#07111c',
-              fontFamily: 'sans-serif',
-              fontWeight: '600',
-            }}
-          >
-            Crown
-          </text>
-          <text
-            x="400"
-            y="106"
-            textAnchor="middle"
-            style={{
-              fontSize: '9px',
-              fill: '#07111c',
-              fontFamily: 'sans-serif',
-              fontWeight: '600',
-            }}
-          >
-            Crown
-          </text>
-          <line
-            x1="130"
-            y1="150"
-            x2="55"
-            y2="185"
-            stroke="rgba(197,157,60,0.4)"
-            strokeWidth="0.5"
-            strokeDasharray="3 3"
-          />
-          <text
-            x="50"
-            y="188"
-            textAnchor="end"
-            style={{
-              fontSize: '11px',
-              fill: 'rgba(197,157,60,0.9)',
-              fontFamily: 'sans-serif',
-            }}
-          >
-            No bone
-          </text>
-          <text
-            x="50"
-            y="202"
-            textAnchor="end"
-            style={{
-              fontSize: '10px',
-              fill: 'rgba(197,157,60,0.7)',
-              fontFamily: 'sans-serif',
-            }}
-          >
-            penetration
-          </text>
-          <line
-            x1="490"
-            y1="150"
-            x2="560"
-            y2="120"
-            stroke="rgba(197,157,60,0.4)"
-            strokeWidth="0.5"
-            strokeDasharray="3 3"
-          />
-          <text
-            x="565"
-            y="118"
-            style={{
-              fontSize: '11px',
-              fill: 'rgba(197,157,60,0.9)',
-              fontFamily: 'sans-serif',
-            }}
-          >
-            Titanium frame
-          </text>
-          <text
-            x="565"
-            y="132"
-            style={{
-              fontSize: '10px',
-              fill: 'rgba(197,157,60,0.7)',
-              fontFamily: 'sans-serif',
-            }}
-          >
-            CBCT-guided fit
-          </text>
-        </svg>
+        <AdvancedImplantIllustration technique="subperiosteal" />
         <p>
           Sub-periosteal implants rest directly on the jawbone surface beneath
           the gum tissue, rather than penetrating the bone. They are
@@ -4006,229 +2964,7 @@ export function CantGetImplantsPage() {
       <div className="page-section">
         <p className="page-kicker">Technique 6 of 6</p>
         <h2>Trans-Mandibular Implants</h2>
-        <svg
-          width="100%"
-          viewBox="0 0 680 275"
-          role="img"
-          style={{
-            display: 'block',
-            margin: '1rem 0',
-            maxWidth: '100%',
-            overflowX: 'hidden' as const,
-          }}
-        >
-          <title>Trans-mandibular implant cross-section</title>
-          <desc>
-            Implant posts passing completely through the lower jaw from ridge to
-            inferior cortex, anchored by an extraoral baseplate beneath the
-            chin.
-          </desc>
-          <defs>
-            <marker
-              id="a6"
-              viewBox="0 0 10 10"
-              refX="8"
-              refY="5"
-              markerWidth="6"
-              markerHeight="6"
-              orient="auto-start-reverse"
-            >
-              <path
-                d="M2 1L8 5L2 9"
-                fill="none"
-                stroke="context-stroke"
-                strokeWidth="1.5"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              />
-            </marker>
-          </defs>
-          <rect
-            x="160"
-            y="125"
-            width="280"
-            height="72"
-            rx="14"
-            fill="rgba(197,157,60,0.18)"
-            stroke="rgba(197,157,60,0.5)"
-            strokeWidth="1.5"
-          />
-          <text
-            x="300"
-            y="164"
-            textAnchor="middle"
-            style={{
-              fontSize: '11px',
-              fill: 'rgba(197,157,60,0.9)',
-              fontFamily: 'sans-serif',
-            }}
-          >
-            Mandible (lower jaw)
-          </text>
-          <rect
-            x="160"
-            y="193"
-            width="280"
-            height="12"
-            rx="5"
-            fill="rgba(197,157,60,0.3)"
-            stroke="rgba(197,157,60,0.6)"
-            strokeWidth="1"
-          />
-          <rect
-            x="200"
-            y="207"
-            width="200"
-            height="10"
-            rx="4"
-            fill="rgba(197,157,60,0.4)"
-            stroke="#c59d3c"
-            strokeWidth="1.5"
-          />
-          <text
-            x="300"
-            y="216"
-            textAnchor="middle"
-            style={{
-              fontSize: '9px',
-              fill: 'rgba(197,157,60,0.9)',
-              fontFamily: 'sans-serif',
-            }}
-          >
-            Extraoral baseplate (beneath chin)
-          </text>
-          <rect
-            x="160"
-            y="113"
-            width="280"
-            height="14"
-            rx="4"
-            fill="rgba(220,140,140,0.15)"
-            stroke="rgba(220,140,140,0.3)"
-            strokeWidth="1"
-          />
-          <text
-            x="300"
-            y="124"
-            textAnchor="middle"
-            style={{
-              fontSize: '9px',
-              fill: 'rgba(220,140,140,0.8)',
-              fontFamily: 'sans-serif',
-            }}
-          >
-            Gum tissue — severely resorbed ridge
-          </text>
-          <rect x="213" y="82" width="10" height="140" rx="3" fill="#c59d3c" />
-          <rect x="295" y="82" width="10" height="140" rx="3" fill="#c59d3c" />
-          <rect x="377" y="82" width="10" height="140" rx="3" fill="#c59d3c" />
-          <rect x="197" y="66" width="42" height="18" rx="5" fill="#c59d3c" />
-          <rect x="279" y="66" width="42" height="18" rx="5" fill="#c59d3c" />
-          <rect x="361" y="66" width="42" height="18" rx="5" fill="#c59d3c" />
-          <text
-            x="218"
-            y="78"
-            textAnchor="middle"
-            style={{
-              fontSize: '9px',
-              fill: '#07111c',
-              fontFamily: 'sans-serif',
-              fontWeight: '600',
-            }}
-          >
-            Crown
-          </text>
-          <text
-            x="300"
-            y="78"
-            textAnchor="middle"
-            style={{
-              fontSize: '9px',
-              fill: '#07111c',
-              fontFamily: 'sans-serif',
-              fontWeight: '600',
-            }}
-          >
-            Crown
-          </text>
-          <text
-            x="382"
-            y="78"
-            textAnchor="middle"
-            style={{
-              fontSize: '9px',
-              fill: '#07111c',
-              fontFamily: 'sans-serif',
-              fontWeight: '600',
-            }}
-          >
-            Crown
-          </text>
-          <line
-            x1="160"
-            y1="212"
-            x2="80"
-            y2="238"
-            stroke="rgba(197,157,60,0.4)"
-            strokeWidth="0.5"
-            strokeDasharray="3 3"
-          />
-          <text
-            x="75"
-            y="238"
-            textAnchor="end"
-            style={{
-              fontSize: '11px',
-              fill: 'rgba(197,157,60,0.9)',
-              fontFamily: 'sans-serif',
-            }}
-          >
-            Baseplate
-          </text>
-          <text
-            x="75"
-            y="252"
-            textAnchor="end"
-            style={{
-              fontSize: '10px',
-              fill: 'rgba(197,157,60,0.7)',
-              fontFamily: 'sans-serif',
-            }}
-          >
-            under chin
-          </text>
-          <line
-            x1="440"
-            y1="160"
-            x2="510"
-            y2="160"
-            stroke="rgba(197,157,60,0.4)"
-            strokeWidth="0.5"
-            strokeDasharray="3 3"
-          />
-          <text
-            x="515"
-            y="158"
-            style={{
-              fontSize: '11px',
-              fill: 'rgba(197,157,60,0.9)',
-              fontFamily: 'sans-serif',
-            }}
-          >
-            Full mandible
-          </text>
-          <text
-            x="515"
-            y="172"
-            style={{
-              fontSize: '10px',
-              fill: 'rgba(197,157,60,0.7)',
-              fontFamily: 'sans-serif',
-            }}
-          >
-            penetration top to bottom
-          </text>
-        </svg>
+        <AdvancedImplantIllustration technique="transmandibular" />
         <p>
           Trans-mandibular implants are a specialized solution for the severely
           atrophic lower jaw, where bone loss is so extreme that no conventional
@@ -4270,6 +3006,18 @@ export function CantGetImplantsPage() {
         </p>
       </div>
 
+      <section className="page-section" aria-labelledby="advanced-implant-choices-title">
+        <p className="page-kicker">An informed decision</p>
+        <h2 id="advanced-implant-choices-title" style={{ scrollMarginTop: '8rem' }}>Understand your options before choosing.</h2>
+        <p>Advanced implants may offer another path when bone is limited. The right choice depends on your anatomy, health, goals, and willingness to maintain the restoration.</p>
+        <div className="page-card-grid">
+          <div className="page-card"><h3>Your evaluation</h3><p>Examination and CBCT imaging help assess bone, sinus health, previous treatment, and the space needed for your final teeth.</p></div>
+          <div className="page-card"><h3>Risks to discuss</h3><p>Possible complications include infection, implant loss, sinus problems, and repairs to the bridge or connecting parts. Zygomatic implants also carry risks involving nearby structures, including the eye socket. Your clinician explains the risks specific to your proposed procedure.</p></div>
+          <div className="page-card"><h3>Other paths to compare</h3><p>Depending on your findings, alternatives may include conventional implants with grafting, an implant-retained removable denture, or a conventional denture. Compare the procedures, healing time, maintenance, and fees.</p></div>
+        </div>
+        <p>Immediate fixed teeth are possible in selected cases, but neither immediate loading nor a particular result can be promised. Take time to discuss the plan and ask questions.</p>
+        <p>Clinical reference: <a href="https://link.springer.com/article/10.1186/s40729-023-00489-9" target="_blank" rel="noopener noreferrer">ITI consensus on zygomatic implant planning, risks, and outcomes</a>. This overview supports your consultation; your consent discussion addresses your individual procedure.</p>
+      </section>
       <div className="page-section">
         <p className="page-kicker">Treatment &amp; Recovery</p>
         <h2>What to Expect After Planning</h2>

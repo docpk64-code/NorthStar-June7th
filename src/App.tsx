@@ -84,7 +84,7 @@ export default function App() {
   const selected = directions[direction];
   const selectedImage = selected.image === '/about' ? doctorPhoto : selected.image === '/facial-esthetics' ? '/assets/facial-esthetics.svg' : menuItems.find(item => item.href.replace(/\/$/, '') === selected.image)?.imageSrc;
   return <div className="patient-preview journey-preview brand-preview" id="top">
-    <SEOHead title="Dental Implants in Queens, Manhattan, Brooklyn &amp; Long Island" description="Dental implants and full-arch treatment with Dr. Peter Kampf in Briarwood (Queens), Manhattan, and Commack (Long Island). Brooklyn opens January 4, 2027." faqs={homeFaqs} />
+    <SEOHead title="Dental Implants in Queens, Manhattan &amp; Long Island" description="Dental implants and full-arch treatment with Dr. Peter Kampf in Briarwood (Queens), Manhattan, and Commack (Long Island). Brooklyn opens January 4, 2027." faqs={homeFaqs} />
     <div className="pp-contactbar"><span>Briarwood · Manhattan · Commack · Brooklyn (opening Jan 4, 2027)</span><a href="tel:6313151400">631-315-1400</a><span>Mon–Sat 9am–8pm · Sunday by appointment</span></div>
     <header className="pp-header">
       <div className="pp-nav-wrap">
@@ -311,7 +311,7 @@ export default function App() {
       <section className="pp-doctor pp-section" id="meet-your-implant-dentist">
         <div className="pp-shell pp-doctor-grid">
           <div className="pp-doctor-image"><img src={doctorPhoto} alt="Dr. Peter Kampf" width="760" height="1013" loading="lazy" decoding="async" /></div>
-          <div><p className="pp-eyebrow">Meet your implant dentist</p><h2>Experience matters.<br />So does feeling heard.</h2><h3>Dr. Peter Kampf, DDS</h3><p>Dr. Kampf’s clinical focus includes dental implants and complex oral rehabilitation. Your consultation is an opportunity to discuss your goals, review your options, and ask questions about your care.</p><div className="pp-credentials"><span>NYU College of Dentistry, 1992</span><span>Postgraduate training at Columbia Presbyterian and Brookdale Medical Center</span></div><SiteLink className="pp-text-link" href="/about/">Meet Dr. Kampf &amp; the team →</SiteLink></div>
+          <div><p className="pp-eyebrow">Meet your implant dentist</p><h2>Experience matters.<br />So does feeling heard.</h2><h3>Dr. Peter Kampf, DDS</h3><p>Dr. Kampf’s clinical focus includes dental implants and complex oral rehabilitation. Your consultation is an opportunity to discuss your goals, review your options, and ask questions about your care.</p><div className="pp-credentials"><span>NYU College of Dentistry, 1992</span><span>Fellowships at Columbia Presbyterian and Brookdale Medical Center</span></div><SiteLink className="pp-text-link" href="/about/">Meet Dr. Kampf &amp; the team →</SiteLink></div>
         </div>
       </section>
       <section className="pp-journey"><div className="pp-shell"><p className="pp-eyebrow">Your first step, made simple</p><h2>Know what comes next.</h2><div className="pp-steps"><div><span>01 / CONNECT</span><h3>Tell us what you need.</h3><p>Request a consultation and choose your preferred office.</p></div><div><span>02 / UNDERSTAND</span><h3>Explore your options.</h3><p>Meet with the team for an evaluation and a discussion of your goals.</p></div><div><span>03 / PLAN</span><h3>Make an informed choice.</h3><p>Review your proposed care, timing, and fees before deciding. <SiteLink href="/implant-cost-financing/">See what your estimate can include.</SiteLink></p></div></div></div></section>
