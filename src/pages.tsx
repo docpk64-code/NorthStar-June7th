@@ -76,19 +76,17 @@ export function AboutPage() {
               Dentistry, 1992
             </li>
             <li>
-              Post-Doctoral Fellow & Resident, Oral Surgery and Hospital
-              Dentistry — Columbia Presbyterian Medical Center
-              (NewYork-Presbyterian / Columbia University Irving Medical Center)
+              One-year fellowship in Oral and Maxillofacial Surgery —
+              Columbia Presbyterian Hospital, New York
             </li>
             <li>
-              Advanced Surgical Training, Dental Implants, Bone Grafting & Full
-              Mouth Reconstruction — Brookdale Medical Center, Brooklyn, New
-              York
+              Two-year fellowship in Implant Dentistry — Brookdale Medical
+              Center, Brooklyn, New York
             </li>
           </ul>
 
           <p style={{ fontWeight: 700, marginTop: '1rem' }}>
-            🔬 Clinical Specialties & Interests
+            🔬 Clinical Focus & Interests
           </p>
           <ul>
             <li>
@@ -778,7 +776,7 @@ export function SedationPage() {
           manage discomfort, and when to call the office for help.
         </p>
         <p>
-          Sedation is recommended for patients who experience dental anxiety or
+          Sedation may be considered for patients who experience dental anxiety or
           fear, patients undergoing lengthy or complex surgical procedures,
           patients with a strong gag reflex, patients who have had difficult
           experiences with dental care in the past, and patients who simply
@@ -804,11 +802,11 @@ export function SedationPage() {
             },
             {
               title: 'Oral Sedation',
-              body: 'Oral sedation involves taking a prescription medication — typically a benzodiazepine such as triazolam or diazepam — approximately one hour before your procedure. The medication produces a moderate level of relaxation and drowsiness, and many patients have little memory of the procedure afterward. A responsible adult must accompany you to and from your appointment when oral sedation is used.',
+              body: 'Oral sedation uses prescribed medication to help you relax. The medicine, timing, and intended sedation level are selected for your needs. Follow your team’s instructions and arrange for a responsible adult to accompany you home.',
             },
             {
               title: 'IV Sedation',
-              body: 'Intravenous (IV) sedation delivers sedative medication directly into the bloodstream through a small catheter placed in the arm. It produces a deep state of relaxation in which most patients have little to no awareness or memory of the procedure — sometimes described as being "asleep" even though you are technically conscious and breathing on your own. IV sedation is ideal for complex surgeries, highly anxious patients, and full-arch procedures. A responsible adult must drive you home afterward.',
+              body: 'IV describes how medication is given. Your sedation level determines your awareness and monitoring needs. You may receive moderate or deep sedation depending on your assessment and plan. Your team will explain the intended level, monitoring, and recovery requirements. A responsible adult must accompany you home afterward.',
             },
             {
               title: 'General Anesthesia',
@@ -822,6 +820,18 @@ export function SedationPage() {
           ))}
         </div>
       </div>
+
+      <section className="page-section" aria-labelledby="sedation-level-title">
+        <p className="page-kicker">Know what to expect</p>
+        <h2 id="sedation-level-title">Understanding your sedation level</h2>
+        <p>Ask which level is planned, who will administer and monitor it, and where your care will take place.</p>
+        <div className="page-card-grid">
+          <div className="page-card"><h3>Moderate sedation</h3><p>You are relaxed or sleepy and can respond to speech or touch.</p></div>
+          <div className="page-card"><h3>Deep sedation</h3><p>You are harder to wake and may need help maintaining your breathing.</p></div>
+          <div className="page-card"><h3>General anesthesia</h3><p>You are unconscious. Your anesthesia team manages your breathing and monitors you throughout treatment.</p></div>
+        </div>
+        <p>Learn more: <a href="https://medlineplus.gov/anesthesia.html" target="_blank" rel="noopener noreferrer">NIH overview of anesthesia</a> and <a href="https://www.op.nysed.gov/professions/dentists/dental-anesthesia-sedation-certification" target="_blank" rel="noopener noreferrer">New York dental anesthesia certification</a>.</p>
+      </section>
 
       <div className="page-section">
         <p className="page-kicker">Safety</p>
@@ -843,7 +853,7 @@ export function SedationPage() {
           and effectiveness. Our team will provide you with detailed
           pre-operative instructions — including fasting guidelines and
           medication adjustments — to ensure your procedure proceeds safely.
-          Your comfort and safety are never compromised.
+          Your team will explain the benefits, risks, and alternatives before you decide.
         </p>
       </div>
 
@@ -3035,7 +3045,7 @@ export function CantGetImplantsPage() {
               fontFamily: 'sans-serif',
             }}
           >
-            bypasses sinus entirely
+            path varies with anatomy
           </text>
           <line
             x1="240"
@@ -3284,7 +3294,7 @@ export function CantGetImplantsPage() {
               fontFamily: 'sans-serif',
             }}
           >
-            no sinus grafting needed
+            grafting assessed per case
           </text>
         </svg>
         <p>
@@ -3295,8 +3305,8 @@ export function CantGetImplantsPage() {
           Often used bilaterally in combination with anterior or zygomatic
           implants, pterygoid implants are a key component of comprehensive
           full-arch rehabilitation for patients with severely atrophic upper
-          jaws. They eliminate the need for posterior sinus grafting and allow
-          immediate loading in qualifying cases.
+          jaws. They may reduce the need for posterior sinus grafting in selected
+          cases. Grafting and the timing of teeth depend on the individual plan.
         </p>
       </div>
 
@@ -4270,6 +4280,18 @@ export function CantGetImplantsPage() {
         </p>
       </div>
 
+      <section className="page-section" aria-labelledby="advanced-implant-choices-title">
+        <p className="page-kicker">An informed decision</p>
+        <h2 id="advanced-implant-choices-title">Understand your options before choosing.</h2>
+        <p>Advanced implants may offer another path when bone is limited. The right choice depends on your anatomy, health, goals, and willingness to maintain the restoration.</p>
+        <div className="page-card-grid">
+          <div className="page-card"><h3>Your evaluation</h3><p>Examination and CBCT imaging help assess bone, sinus health, previous treatment, and the space needed for your final teeth.</p></div>
+          <div className="page-card"><h3>Risks to discuss</h3><p>Possible complications include infection, implant loss, sinus problems, and repairs to the bridge or connecting parts. Zygomatic implants also carry risks involving nearby structures, including the eye socket. Your clinician explains the risks specific to your proposed procedure.</p></div>
+          <div className="page-card"><h3>Other paths to compare</h3><p>Depending on your findings, alternatives may include conventional implants with grafting, an implant-retained removable denture, or a conventional denture. Compare the procedures, healing time, maintenance, and fees.</p></div>
+        </div>
+        <p>Immediate fixed teeth are possible in selected cases, but neither immediate loading nor a particular result can be promised. Take time to discuss the plan and ask questions.</p>
+        <p>Clinical reference: <a href="https://link.springer.com/article/10.1186/s40729-023-00489-9" target="_blank" rel="noopener noreferrer">ITI consensus on zygomatic implant planning, risks, and outcomes</a>. This overview supports your consultation; your consent discussion addresses your individual procedure.</p>
+      </section>
       <div className="page-section">
         <p className="page-kicker">Treatment &amp; Recovery</p>
         <h2>What to Expect After Planning</h2>

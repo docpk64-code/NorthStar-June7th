@@ -29,7 +29,7 @@ export const doctorSchema = {
   ],
   hasCredential: [
     { '@type': 'EducationalOccupationalCredential', credentialCategory: 'degree', name: 'Doctor of Dental Surgery (DDS), New York University College of Dentistry, 1992' },
-    { '@type': 'EducationalOccupationalCredential', credentialCategory: 'fellowship', name: 'Fellowship in Oral and Maxillofacial Surgery, Columbia Presbyterian Medical Center' },
+    { '@type': 'EducationalOccupationalCredential', credentialCategory: 'fellowship', name: 'One-year fellowship in Oral and Maxillofacial Surgery, Columbia Presbyterian Hospital' },
     { '@type': 'EducationalOccupationalCredential', credentialCategory: 'fellowship', name: 'Two-year fellowship in Implant Dentistry, Brookdale Medical Center' },
   ],
 };

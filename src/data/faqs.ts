@@ -97,7 +97,7 @@ export const sedationFaqs: Faq[] = [
   },
   {
     q: 'Will I be asleep with IV sedation?',
-    a: 'IV sedation produces deep relaxation, and most patients have little to no memory of the procedure, although you are technically conscious and breathing on your own. With general anesthesia you are unconscious.',
+    a: 'IV describes the medication route. Awareness depends on the planned sedation level: with moderate sedation you can respond to speech or touch; with deep sedation you are harder to wake and may need breathing support. General anesthesia makes you unconscious. Ask which level is planned for you.',
   },
   {
     q: 'Can I drive home after sedation?',
