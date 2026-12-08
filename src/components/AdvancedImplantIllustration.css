@@ -1,0 +1,45 @@
+.advanced-implant-figure {
+  margin: 1.5rem 0 2rem;
+  border: 1px solid #e0d9cc;
+  border-radius: 20px;
+  overflow: hidden;
+  background: #fffdf8;
+  color: #172b3b;
+}
+.advanced-implant-figure > a {
+  display: block;
+  position: relative;
+  color: #172b3b;
+}
+.advanced-implant-figure > a:focus-visible {
+  outline: 3px solid #875e13;
+  outline-offset: -4px;
+}
+.advanced-implant-figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 560px;
+  object-fit: contain;
+  background: #fff9f0;
+}
+.advanced-implant-enlarge {
+  position: absolute;
+  bottom: 12px;
+  right: 12px;
+  background: #fff;
+  border: 1px solid #d7cdbb;
+  border-radius: 999px;
+  padding: .5rem .9rem;
+  font-size: .85rem;
+  font-weight: 600;
+}
+.advanced-implant-figure figcaption {
+  display: grid;
+  gap: .55rem;
+  padding: clamp(1rem, 3vw, 1.5rem);
+  border-top: 1px solid #e0d9cc;
+  line-height: 1.6;
+}
+.advanced-implant-figure figcaption strong { font-size: 1.2rem; color: #172b3b; }
+.advanced-implant-figure figcaption small { color: #56616a; font-size: .8rem; }
