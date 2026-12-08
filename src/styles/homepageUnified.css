@@ -147,7 +147,7 @@
      radial-gradient(ellipse at 50% 30%, #17334c 0%, #10253c 47%, #071521 100%);
  }
  .brand-preview .nb-banner { padding-block:1.15rem 1.3rem; }
- .nb-emblem { width:min(177px,100%); }
+ .nb-emblem { width:min(145px,100%); }
  .brand-preview .nb-headline { font-size:clamp(1.75rem,7.15vw,3rem); }
  .brand-preview .nb-services { margin-top:.75rem; }
  .brand-preview .nb-patient-links { gap:0 .8rem; }
@@ -271,9 +271,7 @@
   animation:ns-orbit 950ms cubic-bezier(.45,0,.2,1) 200ms both;
 }
 .nb-orbit-sweep { display:none; }
-.ns-reveal .nb-headline { animation:ns-rise 620ms cubic-bezier(.2,.75,.25,1) 420ms both; }
-.ns-reveal .nb-services { animation:ns-rise 620ms cubic-bezier(.2,.75,.25,1) 560ms both; }
-.ns-reveal .nb-actions { animation:ns-rise 620ms cubic-bezier(.2,.75,.25,1) 680ms both; }
+/* Keep the headline and booking controls visible immediately; animate decoration only. */
 .ns-reveal .nj-stars i { animation:ns-twinkle 1200ms ease-out both; }
 .ns-reveal .nj-stars i:nth-child(3n) { animation-delay:150ms; }
 .ns-reveal .nj-stars i:nth-child(3n+1) { animation-delay:300ms; }

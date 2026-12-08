@@ -74,7 +74,7 @@ export const costFinancingFaqs: Faq[] = [
   },
   {
     q: 'What will my first visit cost?',
-    a: `Call ${PHONE} before booking to confirm the consultation fee, what it covers, and whether any recommended 3D imaging is billed separately.`,
+    a: `Your consultation and CBCT scan are included for $199 total. Treatment fees are quoted separately after your evaluation.`,
   },
   {
     q: 'What should an implant estimate include?',
@@ -192,7 +192,7 @@ export const homeFaqs: Faq[] = [
   },
   {
     q: 'What will my first visit cost?',
-    a: `Call ${PHONE} before booking to confirm the consultation fee, what it covers, and whether any recommended 3D imaging is billed separately. After your evaluation, ask for a written, itemized estimate.`,
+    a: `Your consultation and CBCT scan are included for $199 total. Treatment fees are quoted separately after your evaluation. After your evaluation, ask for a written, itemized estimate.`,
   },
   {
     q: 'How will you keep me comfortable?',
