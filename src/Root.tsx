@@ -1,3 +1,4 @@
+import PatientConcierge from './components/PatientConcierge';
 import { preferredLanguage } from './utils/websiteLanguage';
 /**
  * Root.tsx — Simple custom router using browser history API.
@@ -152,7 +153,8 @@ export default function Root() {
 
   const article = articles.find(a => routeKey(articlePath(a.slug)) === path);
   const page = ROUTES[path] ?? (article ? <EducationArticlePage slug={article.slug} /> : <NotFound />);
-  return <Suspense key={path} fallback={<PageFallback />}>{page}</Suspense>;
+  const showConcierge = !['/patient-forms', '/smile-preview', '/contact'].some(prefix => path === prefix || path.startsWith(`${prefix}/`));
+  return <><Suspense key={path} fallback={<PageFallback />}>{page}</Suspense>{showConcierge && <PatientConcierge />}</>;
 }function NotFound() {
   return <main style={{ padding: '4rem 2rem', fontFamily: 'sans-serif', color: '#07111c', background: '#fff', minHeight: '100vh' }}>
     <SEOHead title="Page not found" description="This page could not be found. Visit NorthStar Implant Dentistry or contact our team." noindex />
