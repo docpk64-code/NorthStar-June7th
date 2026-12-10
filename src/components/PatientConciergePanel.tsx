@@ -5,6 +5,8 @@ import type { ConciergeAnswer } from '../../shared/concierge.mjs';
 import { offices, officeConsultationPath } from '../data/offices';
 import type { OfficeId } from '../data/offices';
 
+function unavailableAnswer(): ConciergeAnswer { return { ...answerFor('unknown'), answer: 'AI question matching is temporarily unavailable. You can still choose any topic above for NorthStar’s information, request a consultation, or call 631-315-1400 to speak with our team.' }; }
+
 type Message = { question: string; response: ConciergeAnswer; mode: string };
 export default function PatientConciergePanel({ onClose }: { onClose: () => void }) {
   const [messages, setMessages] = useState<Message[]>([]);
@@ -31,8 +33,8 @@ export default function PatientConciergePanel({ onClose }: { onClose: () => void
     try {
       const response = await fetch('/api/concierge', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ question: text, consent: true, consentVersion: CONSENT_VERSION }), signal: controller.current.signal });
       const data = response.ok ? await response.json() : { id: 'unknown', mode: 'unavailable' };
-      if (version === requestVersion.current) add(text, answerFor(data.id), typeof data.mode === 'string' ? data.mode : 'unavailable');
-    } catch { if (version === requestVersion.current) add(text, answerFor('unknown'), 'unavailable'); }
+      if (version === requestVersion.current) add(text, data.mode === 'unavailable' ? unavailableAnswer() : answerFor(data.id), typeof data.mode === 'string' ? data.mode : 'unavailable');
+    } catch { if (version === requestVersion.current) add(text, unavailableAnswer(), 'unavailable'); }
     finally { window.clearTimeout(timer); if (version === requestVersion.current) setBusy(false); }
   }
   const selectedOffice = offices.find(o => o.id === office)!;

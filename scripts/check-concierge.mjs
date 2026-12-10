@@ -56,3 +56,16 @@ test('reviewed answers keep fees, prototyping, and scheduling boundaries', () =>
   assert.match(answerFor('locations').answer, /January 4, 2027/);
   assert.equal(protectiveTopic('How do you plan a prototype?'), null);
 });
+
+test('supports legacy setup names but retries only an authentication rejection', async () => {
+  let calls = 0;
+  const settings = { OPENAI_API_KEY: 'test-primary', NorthStar_preview2: 'test-legacy' };
+  const response = await concierge(request(), { env: settings, fetcher: async (_url, options) => {
+    calls++; assert.equal(options.headers.Authorization, calls === 1 ? 'Bearer test-primary' : 'Bearer test-legacy');
+    return calls === 1 ? new Response('{}', { status: 401 }) : output('consultation');
+  } });
+  assert.equal((await response.json()).mode, 'ai'); assert.equal(calls, 2);
+  calls = 0;
+  await concierge(request(), { env: settings, fetcher: async () => { calls++; return new Response('{}', { status: 429 }); } });
+  assert.equal(calls, 1);
+});
