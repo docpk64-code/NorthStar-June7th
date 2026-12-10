@@ -1,6 +1,6 @@
 import { registerHooks } from 'node:module';
 registerHooks({ load(url, context, nextLoad) { if (url.endsWith('.css')) return { format: 'module', source: '', shortCircuit: true }; return nextLoad(url, context); } });
-import { writeFileSync } from 'node:fs';
+import { readFileSync, writeFileSync } from 'node:fs';
 import React, { act } from 'react';
 import { JSDOM } from 'jsdom';
 const dom = new JSDOM('<!doctype html><html><head></head><body><div id="root"></div></body></html>', { url:'https://northstarimplants.com/', pretendToBeVisual:true });
@@ -13,7 +13,11 @@ window.matchMedia=()=>({matches:false,addEventListener(){},removeEventListener()
 const {createRoot}=await import('react-dom/client');
 const {default:Root}=await import('../src/Root');
 const {articles}=await import('../src/data/education');
-const paths=['/about/','/dental-implants/','/full-arch/','/implant-cost-financing/','/implant-treatment-examples/','/sedation/','/wisdom-teeth/','/procedure/bone-grafting/','/procedure/oral-medicine-pathology/','/procedure/impacted-unerupted-teeth/','/procedure/full-mouth-reconstruction/','/procedure/maxillary-expansion-marpe/','/specialized/cant-get-implants/','/specialized/botched-smile/','/specialized/sub-periosteal-implant/','/technology/','/patient-information/','/locations/briarwood/','/locations/manhattan/','/locations/commack/','/locations/brooklyn/',...articles.filter(a=>a.status==='published').map(a=>`/education/${a.slug}/`)];
+// Discover public routes so newly added service pages are indexed at the next build.
+// Retired/redirected pages and private request/intake routes are intentionally excluded.
+const excluded=new Set(['/','/contact','/smile-preview','/terms','/procedure/sinus-lifts','/procedure/implant-placement','/procedure/ridge-preservation']);
+const publicRoutes=[...readFileSync('src/Root.tsx','utf8').matchAll(/^  '([^']+)':/gm)].map(m=>m[1]).filter(path=>!excluded.has(path)&&!path.startsWith('/patient-forms')&&!path.startsWith('/areas/')&&path!=='/education');
+const paths=[...new Set([...publicRoutes.map(path=>`${path}/`),...articles.filter(a=>a.status==='published').map(a=>`/education/${a.slug}/`)])];
 const root=createRoot(document.getElementById('root')!);
 const documents:{id:string;path:string;title:string;text:string}[]=[];
 for (const path of paths) {

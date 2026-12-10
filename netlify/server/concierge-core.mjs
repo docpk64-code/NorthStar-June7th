@@ -58,7 +58,7 @@ Return id=personal for personal clinical questions, symptoms or sensitive inform
     if (!knownIds.includes(reply.id)) return json({ id:'unknown', mode:'unavailable' });
     if(Object.hasOwn(specialAnswers,reply.id)) return json({id:reply.id,mode:'guided'});
     if(!safeAnswer(reply.answer)||!Array.isArray(reply.sourceIds)||!reply.sourceIds.length||reply.sourceIds.some(id=>!passages.some(p=>p.id===id)))return json({id:'unknown',mode:'guided'});
-    return json({id:answerFor(reply.id).id,mode:'ai',answer:reply.answer,sources:sourcesFor(reply.sourceIds,passages),followUp:['office','prototype','consultation','fullarch','sedation','complex'].includes(reply.followUp)?reply.followUp:null});
+    return json({id:answerFor(reply.id).id,mode:'ai',answer:reply.answer,sources:sourcesFor(reply.sourceIds,passages),followUp:['office','prototype','consultation','fullarch','sedation','complex'].includes(reply.followUp)&&reply.followUp!==(reply.id==='locations'?'office':reply.id)?reply.followUp:null});
   } catch { return json({ id: 'unknown', mode: 'unavailable' }); }
   finally { clearTimeout(timer); request.signal.removeEventListener('abort', cancel); }
 }
