@@ -6,7 +6,7 @@
 .ns-concierge-launcher { display:flex; align-items:center; gap:10px; margin-left:auto; padding:14px 20px; min-height:52px; background:#16243c; color:#fff; border:1px solid #c9a227; border-radius:32px; box-shadow:0 5px 24px #16243c30; font-weight:650!important; }
 .ns-concierge-launcher svg { color:#e5c779; }
 .ns-concierge-loading { padding:20px; margin-bottom:12px; background:white; border-radius:15px; }
-.ns-concierge-panel { width:min(440px,calc(100vw - 32px)); height:min(760px,calc(100dvh - 100px)); display:flex; flex-direction:column; overflow:hidden; background:#fff; border:1px solid #d7dce3; border-radius:20px; box-shadow:0 16px 60px #16243c40; margin-bottom:12px; }
+.ns-concierge-panel { position:fixed; right:20px; bottom:max(84px,calc(env(safe-area-inset-bottom) + 76px)); width:min(440px,calc(100% - 32px)); height:min(760px,calc(100dvh - 100px)); display:flex; flex-direction:column; overflow:hidden; background:#fff; border:1px solid #d7dce3; border-radius:20px; box-shadow:0 16px 60px #16243c40; margin-bottom:12px; }
 .ns-concierge-header { display:flex; align-items:flex-start; justify-content:space-between; padding:19px 22px; background:#16243c; color:#fff; flex-shrink:0; }
 .ns-concierge-header p { margin:0 0 4px; color:#e5c779; letter-spacing:.22em; font-size:10px; font-weight:700; }
 .ns-concierge-header h2 { margin:0; color:#fff; font:600 25px/1.2 Georgia,serif; }
@@ -44,5 +44,5 @@
 .ns-concierge-actions a:first-child { background:#16243c; color:#fff; }
 .ns-concierge-footnote { display:flex; gap:10px; align-items:center; justify-content:space-between; font-size:10px; color:#516176; margin-top:8px; }
 .ns-concierge-footnote button { background:none; border:0; color:#465165; text-decoration:underline; white-space:nowrap; padding:5px; font-size:11px; }
-@media(max-width:600px) { .ns-concierge { right:12px; bottom:max(12px,env(safe-area-inset-bottom)); } .ns-concierge-panel { width:calc(100vw - 24px); height:calc(100dvh - 92px); } .ns-concierge-launcher { padding:12px 16px; } .ns-concierge-header { padding:15px 18px; } .ns-concierge-body { padding:15px; } .ns-concierge-controls { padding:10px 15px; } }
+@media(max-width:600px) { .ns-concierge { right:12px; bottom:max(12px,env(safe-area-inset-bottom)); } .ns-concierge-panel { right:12px; width:calc(100% - 24px); height:calc(100dvh - 92px); } .ns-concierge-launcher { padding:12px 16px; } .ns-concierge-header { padding:15px 18px; } .ns-concierge-body { padding:15px; } .ns-concierge-controls { padding:10px 15px; } }
 @media print { .ns-concierge { display:none!important; } }

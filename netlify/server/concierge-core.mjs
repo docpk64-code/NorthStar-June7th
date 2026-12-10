@@ -9,6 +9,7 @@ export function allowedOrigin(request) {
   } catch { return false; }
 }
 export async function concierge(request, { env = process.env, fetcher = fetch } = {}) {
+  if (request.method === 'GET') return json({ available: env.CONCIERGE_AI_ENABLED !== 'false' && !credentialProblem(env), consentVersion: CONSENT_VERSION });
   if (request.method !== 'POST') return json({ error: 'Method not allowed.' }, 405);
   if (!allowedOrigin(request)) return json({ error: 'Please use the NorthStar website.' }, 403);
   if (!request.headers.get('content-type')?.startsWith('application/json')) return json({ error: 'Unsupported request format.' }, 415);
@@ -19,7 +20,7 @@ export async function concierge(request, { env = process.env, fetcher = fetch } 
   const question = input.question.trim();
   const protectedId = protectiveTopic(question);
   if (protectedId) return json({ id: protectedId, mode: 'guided' });
-  if (env.CONCIERGE_AI_ENABLED === 'false' || credentialProblem(env)) return json({ id: 'unknown', mode: 'unavailable' });
+  if (env.CONCIERGE_AI_ENABLED === 'false' || credentialProblem(env)) return json({ id: 'unknown', mode: 'unavailable', diagnostic: env.CONCIERGE_AI_ENABLED === 'false' ? 'AI_DISABLED' : 'API_CONFIGURATION' });
   const controller = new AbortController(); const timer = setTimeout(() => controller.abort(), 12_000);
   const cancel = () => controller.abort(); request.signal.addEventListener('abort', cancel, { once: true });
   try {
@@ -33,7 +34,7 @@ export async function concierge(request, { env = process.env, fetcher = fetch } 
         text: { format: { type: 'json_schema', name: 'northstar_topic', strict: true, schema: { type: 'object', properties: { id: { type: 'string', enum: knownIds } }, required: ['id'], additionalProperties: false } } },
       }),
     });
-    if (!response.ok) return json({ id: 'unknown', mode: 'unavailable' });
+    if (!response.ok) return json({ id: 'unknown', mode: 'unavailable', diagnostic: `PROVIDER_HTTP_${response.status}` });
     const result = await response.json();
     const output = result.output?.flatMap(item => item.type === 'message' ? item.content ?? [] : []).find(item => item.type === 'output_text')?.text;
     const id = JSON.parse(output ?? '{}').id;
