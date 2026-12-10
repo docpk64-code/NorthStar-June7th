@@ -9,8 +9,8 @@ export default function PatientConcierge() {
   return <div className="ns-concierge" translate="no">
     {open && <Suspense fallback={<div className="ns-concierge-loading" role="status">Opening your concierge…</div>}><ConciergePanel onClose={close} /></Suspense>}
     <button ref={launcher} className="ns-concierge-launcher" type="button" aria-expanded={open} aria-controls={open ? 'northstar-concierge' : undefined} onClick={() => open ? close() : setOpen(true)}>
-      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2l2.2 7.8L22 12l-7.8 2.2L12 22l-2.2-7.8L2 12l7.8-2.2L12 2z" stroke="currentColor" strokeWidth="1.5" /></svg>
-      <span>{open ? 'Close concierge' : 'Questions? Start here'}</span>
+      <img src="/assets/concierge/northstar-polar-bear.webp" alt="" width="54" height="54"/>
+      <span>{open ? 'Close concierge' : 'Meet your NorthStar guide'}</span>
     </button>
   </div>;
 }

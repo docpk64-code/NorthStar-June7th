@@ -1,22 +1,23 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { concierge } from '../netlify/server/concierge-core.mjs';
+import { retrieve, sourcesFor, safeAnswer, documents } from '../netlify/server/concierge-knowledge.mjs';
 import { answerFor, CONSENT_VERSION, protectiveTopic } from '../shared/concierge.mjs';
 const origin = 'https://deploy-preview-38--coruscating-cranachan-7269c6.netlify.app';
 function request(question = 'How much is the first visit?', changes = {}) {
   return new Request(`${origin}/api/concierge`, { method: 'POST', headers: { origin, 'content-type': 'application/json' }, body: JSON.stringify({ question, consent: true, consentVersion: CONSENT_VERSION, ...changes }) });
 }
 const env = { OPENAI_API_KEY: 'test-only-not-a-real-credential' };
-const output = id => new Response(JSON.stringify({ output: [{ type: 'message', content: [{ type: 'output_text', text: JSON.stringify({ id }) }] }] }));
-test('AI can only select a reviewed topic; no conversation history or response storage', async () => {
+const output = id => new Response(JSON.stringify({ output: [{ type: 'message', content: [{ type: 'output_text', text: JSON.stringify({ id, answer:answerFor(id).answer, sourceIds:[`topic:${id}`], followUp:'none' }) }] }] }));
+test('generates grounded replies with validated sources and response storage disabled', async () => {
   let calls = 0;
   const response = await concierge(request(), { env, fetcher: async (url, options) => {
     calls++; assert.equal(url, 'https://api.openai.com/v1/responses');
-    const body = JSON.parse(options.body); assert.equal(body.store, false); assert.equal(body.input, 'How much is the first visit?');
-    assert.equal(body.text.format.strict, true); assert.equal(body.max_output_tokens, 100);
+    const body = JSON.parse(options.body); assert.equal(body.store, false); assert.equal(JSON.parse(body.input).question, 'How much is the first visit?');
+    assert.equal(body.text.format.strict, true); assert.equal(body.max_output_tokens, 650);
     return output('consultation');
   } });
-  assert.deepEqual(await response.json(), { id: 'consultation', mode: 'ai' }); assert.equal(calls, 1); assert.match(response.headers.get('cache-control'), /no-store/);
+  const reply=await response.json();assert.equal(reply.id,'consultation');assert.equal(reply.mode,'ai');assert.equal(reply.answer,answerFor('consultation').answer);assert.deepEqual(reply.sources,[{label:'Consultation & cost',href:'/implant-cost-financing/'}]); assert.equal(calls, 1); assert.match(response.headers.get('cache-control'), /no-store/);
 });
 test('blocks foreign origins and missing or obsolete consent without calling AI', async () => {
   let calls = 0; const deps = { env, fetcher: () => { calls++; throw Error(); } };
@@ -68,4 +69,32 @@ test('supports legacy setup names but retries only an authentication rejection',
   calls = 0;
   await concierge(request(), { env: settings, fetcher: async () => { calls++; return new Response('{}', { status: 429 }); } });
   assert.equal(calls, 1);
+});
+
+test('retrieves public source passages and excludes private intake or draft pages',()=>{
+ assert(documents.length>30);
+ assert(documents.every(d=>!d.path.startsWith('/patient-forms/')&&!d.path.startsWith('/contact/')));
+ const sources=retrieve('severe bone loss zygomatic pterygoid');
+ assert(sources.some(d=>d.path==='/specialized/cant-get-implants/'&&d.id.startsWith('/')));
+ assert.deepEqual(sourcesFor(['invented','javascript:alert(1)'],sources),[]);
+});
+test('conversation context is bounded and recognized private details are removed',async()=>{
+ let body;
+ await concierge(request('And how much does that cost?',{context:[{question:'Old question'},{question:'Older question'},{question:'My name is Jane'},{question:'Tell me about prototyping'},{question:'Full arch teeth'}]}),{env,fetcher:async(_url,options)=>{body=JSON.parse(options.body);return output('consultation');}});
+ const sent=JSON.parse(body.input);assert(sent.earlierVisitorQuestions.length<=4);assert(!JSON.stringify(sent).includes('My name is Jane'));assert(sent.earlierVisitorQuestions.some(c=>c.question==='Tell me about prototyping'));
+});
+test('rejects invented source links, unapproved prices, guarantees and raw model URLs',async()=>{
+ for(const overrides of [{sourceIds:['https://attacker.example']},{answer:'The consultation is $49.'},{answer:'Visit https://attacker.example for treatment.'},{answer:'You are an ideal candidate.'}]){
+  const data={id:'consultation',answer:answerFor('consultation').answer,sourceIds:['topic:consultation'],followUp:'none',...overrides};
+  const fetcher=async()=>new Response(JSON.stringify({output:[{type:'message',content:[{type:'output_text',text:JSON.stringify(data)}]}]}));
+  const reply=await(await concierge(request(),{env,fetcher})).json();assert.equal(reply.id,'unknown');assert.equal(reply.mode,'guided');
+ }
+ assert.equal(safeAnswer('The consultation and CBCT are $199 total.'),true);
+ assert.equal(safeAnswer('Guaranteed success with zero risk.'),false);
+});
+test('clinical and emergency model outputs use reviewed fixed text instead of model advice',async()=>{
+ for(const id of ['personal','urgent']){
+  const reply=await(await concierge(request('Please advise about a specific treatment'),{env,fetcher:async()=>output(id)})).json();
+  assert.deepEqual(reply,{id,mode:'guided'});
+ }
 });

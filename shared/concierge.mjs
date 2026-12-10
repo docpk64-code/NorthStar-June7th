@@ -1,5 +1,5 @@
 // Reviewed practice information; the AI selects topics and cannot write patient-facing claims.
-export const CONSENT_VERSION = 'concierge-2026-12-10';
+export const CONSENT_VERSION = 'concierge-conversation-2026-12-10';
 export const topics = [
   { id: 'consultation', label: 'Consultation & cost', summary: 'Consultation fee, CBCT, first visit price.', answer: 'Your consultation and CBCT scan are included for $199 total. Treatment fees are quoted separately after your evaluation. We’ll discuss your goals, treatment options, timing, and fees before you decide.', href: '/implant-cost-financing/', link: 'See consultation and cost details' },
   { id: 'implants', label: 'Replacing missing teeth', summary: 'Single tooth or several missing teeth; implant basics.', answer: 'A dental implant supports a replacement crown, bridge, or full-arch restoration. NorthStar provides your care from implant surgery through your final teeth. An examination and imaging help us explain which options may suit you.', href: '/dental-implants/', link: 'Explore dental implants' },
@@ -22,6 +22,6 @@ export const specialAnswers = {
 export function answerFor(id) { return topics.find(topic => topic.id === id) ?? (Object.hasOwn(specialAnswers, id) ? specialAnswers[id] : specialAnswers.unknown); }
 export function protectiveTopic(question) {
   if (/\b(emergency|trouble breathing|difficulty breathing|cannot breathe|can.t breathe|trouble swallowing|uncontrolled bleeding|chest pain|suicid\w*)\b/i.test(question)) return 'urgent';
-  if (/@|https?:\/\/|\b\d[\d\s().-]{7,}\d\b|\b(my name|date of birth|dob|ssn|social security|my (medical|health|medication|symptom|diagnos|history)|i (have|take|am taking|was diagnosed|am pregnant)|my (tooth|teeth|implant|gum|jaw|mouth|face) (hurts?|bleed\w*|is swollen|are swollen))\b/i.test(question)) return 'personal';
+  if (/@|https?:\/\/|\b\d[\d\s().-]{7,}\d\b|\b(my name|date of birth|dob|ssn|social security|my (medical|health|medication|symptom|diagnos|history)|i (take|am taking|was diagnosed|am pregnant)|i have (diabetes|cancer|heart|high blood|kidney|liver|hiv|hepatitis|an infection|a fever)|my (tooth|teeth|implant|gum|jaw|mouth|face) (hurts?|bleed\w*|is swollen|are swollen))\b/i.test(question)) return 'personal';
   return null;
 }

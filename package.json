@@ -9,7 +9,7 @@
     "postbuild": "node scripts/ensure-prerender-browser.mjs && node prerender.mjs",
     "preview": "vite preview",
     "test:seo": "node --import tsx scripts/check-seo.tsx",
-    "prebuild": "node scripts/sync-education-sitemap.mjs"
+    "prebuild": "node scripts/sync-education-sitemap.mjs && node --import tsx scripts/build-concierge-knowledge.tsx"
   },
   "dependencies": {
     "@formspree/react": "^2.0.0",
