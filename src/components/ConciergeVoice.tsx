@@ -9,7 +9,8 @@ type VoiceWindow = Window & {SpeechRecognition?:new()=>Recognition;webkitSpeechR
 export function Dictation({disabled,onText}:{disabled:boolean;onText:(text:string)=>void}) {
  const [supported,setSupported]=useState(false),[notice,setNotice]=useState(false),[agreed,setAgreed]=useState(false),[listening,setListening]=useState(false),[error,setError]=useState('');
  const recognition=useRef<Recognition|null>(null),timer=useRef<number>();
- useEffect(()=>{setSupported(Boolean((window as VoiceWindow).SpeechRecognition||(window as VoiceWindow).webkitSpeechRecognition));return()=>{recognition.current?.abort();window.clearTimeout(timer.current);};},[]);
+ useEffect(()=>{setSupported(Boolean((window as VoiceWindow).SpeechRecognition||(window as VoiceWindow).webkitSpeechRecognition));return()=>{if(recognition.current){recognition.current.onresult=null;recognition.current.onerror=null;recognition.current.onend=null;recognition.current.abort();}window.clearTimeout(timer.current);};},[]);
+ useEffect(()=>{if(disabled){recognition.current?.abort();window.clearTimeout(timer.current);setListening(false);}},[disabled]);
  function start(){
   if(!agreed||disabled)return;
   const API=(window as VoiceWindow).SpeechRecognition||(window as VoiceWindow).webkitSpeechRecognition;if(!API)return;

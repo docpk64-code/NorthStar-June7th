@@ -32,6 +32,6 @@ export function safeAnswer(answer) {
   if(typeof answer!=='string'||!answer.trim()||answer.length>1800)return false;
   // Treatment estimates are personal. The only published numeric fee supported here is $199.
   if((answer.match(/\$\s*[\d,.]+/g)??[]).some(price=>Number(price.replace(/[^\d.]/g,''))!==199))return false;
-  if(/https?:\/\/|www\.|guaranteed success|zero risk|pain.free guarantee|you (are|will be) (a |an )?(good |ideal )?candidate|take \d+|stop taking|change your dose/i.test(answer))return false;
+  if(/https?:\/\/|www\.|\bensur(?:e|es|ing)\b|guaranteed success|zero risk|pain.free guarantee|you (are|will be) (a |an )?(good |ideal )?candidate|take \d+|stop taking|change your dose/i.test(answer))return false;
   return true;
 }

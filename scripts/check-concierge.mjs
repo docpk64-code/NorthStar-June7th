@@ -81,7 +81,7 @@ test('retrieves public source passages and excludes private intake or draft page
 test('conversation context is bounded and recognized private details are removed',async()=>{
  let body;
  await concierge(request('And how much does that cost?',{context:[{question:'Old question'},{question:'Older question'},{question:'My name is Jane'},{question:'Tell me about prototyping'},{question:'Full arch teeth'}]}),{env,fetcher:async(_url,options)=>{body=JSON.parse(options.body);return output('consultation');}});
- const sent=JSON.parse(body.input);assert(sent.earlierVisitorQuestions.length<=4);assert(!JSON.stringify(sent).includes('My name is Jane'));assert(sent.earlierVisitorQuestions.some(c=>c.question==='Tell me about prototyping'));
+ const sent=JSON.parse(body.input);assert(sent.earlierConversation.length<=3);assert(!JSON.stringify(sent).includes('My name is Jane'));assert(sent.earlierConversation.some(c=>c.question==='Tell me about prototyping'));
 });
 test('rejects invented source links, unapproved prices, guarantees and raw model URLs',async()=>{
  for(const overrides of [{sourceIds:['https://attacker.example']},{answer:'The consultation is $49.'},{answer:'Visit https://attacker.example for treatment.'},{answer:'You are an ideal candidate.'}]){

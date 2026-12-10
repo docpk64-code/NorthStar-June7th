@@ -17,7 +17,7 @@ await mount(<ConciergeRequest key="production" office="manhattan" onOffice={()=>
 assert.equal(calls.length,1);assert.equal(calls[0].url,'https://formspree.io/f/xbdpbdkj');assert.equal(calls[0].data.get('office'),'Manhattan');assert.equal(calls[0].data.get('name'),'Preview Test');
 assert(![...calls[0].data.keys()].some(k=>/chat|context|history/i.test(k)));assert(document.body.textContent?.includes('Request received.'));
 dom.reconfigure({url:'https://deploy-preview-38--coruscating-cranachan-7269c6.netlify.app'});
-await mount(<ConciergeRequest key="preview" office="commack" onOffice={()=>{}} onBack={()=>{}}/>);fill();await submit();assert.equal(calls.length,1);assert(document.body.textContent?.includes('Preview completed — nothing was sent.'));
+await mount(<ConciergeRequest key="preview" office="commack" onOffice={()=>{}} onBack={()=>{}}/>);fill();await submit();assert.equal(calls.length,1);assert(document.body.textContent?.includes('Preview completed — nothing was sent.'));assert(!document.body.textContent?.includes('team will contact you')); 
 let starts=0,aborts=0,instance:any;
 class Recognition{onresult:any;onerror:any;onend:any;start(){starts++;}stop(){this.onend?.();}abort(){aborts++;}constructor(){instance=this;}}
 Object.assign(window,{webkitSpeechRecognition:Recognition});

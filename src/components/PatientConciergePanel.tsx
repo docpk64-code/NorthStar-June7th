@@ -31,7 +31,7 @@ export default function PatientConciergePanel({onClose}:{onClose:()=>void}){
   const version=++requestVersion.current;const abort=new AbortController();controller.current=abort;
   const timer=window.setTimeout(()=>abort.abort(),23000);setBusy(true);
   try{
-   const response=await fetch('/api/concierge',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({question:text,context:messages.slice(-4).map(m=>({question:m.question})),consent:true,consentVersion:CONSENT_VERSION}),signal:abort.signal});
+   const response=await fetch('/api/concierge',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({question:text,context:messages.slice(-3).map(m=>({question:m.question,answer:m.response.answer.slice(0,1200)})),consent:true,consentVersion:CONSENT_VERSION}),signal:abort.signal});
    const data=response.ok?await response.json():{id:'unknown',mode:'unavailable'};
    if(version!==requestVersion.current)return;
    const base=answerFor(data.id);
@@ -58,7 +58,7 @@ export default function PatientConciergePanel({onClose}:{onClose:()=>void}){
    <div className="ns-concierge-compose">
     {!consent&&<div className="ns-concierge-optin"><p id="ns-concierge-privacy">AI messages and recent chat context are sent to OpenAI. Please use general questions only; keep names, contact details, symptoms, and medical history out of chat. Clinical questions belong with your team.</p><label><input type="checkbox" checked={consent} onChange={event=>setConsent(event.target.checked)}/> I agree to use the AI conversation.</label></div>}
     <form onSubmit={ask}><label htmlFor="ns-concierge-question">What would you like to know?</label><div className="ns-concierge-input"><textarea id="ns-concierge-question" autoComplete="off" maxLength={400} rows={2} placeholder={consent?'Ask a question or follow up…':'Agree above to start chatting…'} disabled={!consent||busy} value={question} onChange={event=>setQuestion(event.target.value)} onKeyDown={event=>{if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();void send(question.trim());}}}/><button type="submit" disabled={!consent||busy||!question.trim()} aria-label="Send question">↑</button></div></form>
-    <Dictation disabled={!consent||busy} onText={text=>setQuestion(text.slice(0,400))}/>
+    <Dictation key={consent?'enabled':'disabled'} disabled={!consent||busy} onText={text=>setQuestion(text.slice(0,400))}/>
     {consent&&<p className="ns-ai-small">General information only. <a href="/patient-forms/hipaa/">Privacy</a> · <button type="button" onClick={()=>{controller.current?.abort();setConsent(false);}}>AI privacy settings</button></p>}
    </div>
   </>}

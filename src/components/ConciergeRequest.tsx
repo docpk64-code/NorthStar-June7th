@@ -16,11 +16,11 @@ export default function ConciergeRequest({office,onOffice,onBack}:{office:Office
   }catch{setError('Your request could not be confirmed as received. Please try again or call 631-315-1400.');}finally{setBusy(false);}
  }
  return <div className="ns-concierge-request"><button type="button" className="ns-text-button" onClick={onBack}>← Back to our conversation</button>
- {sent?<div role="status" className="ns-request-success"><h3>{preview?'Preview completed — nothing was sent.':'Request received.'}</h3><p>{preview?'This demonstration did not send your details to the office. On the live website, the request will use NorthStar’s existing inquiry service.':'Thank you.'}</p><p> NorthStar’s team will contact you to discuss scheduling. An appointment is confirmed only when our team confirms it with you.</p><a href="tel:6313151400">Call 631-315-1400</a></div>:<><h3>Let’s arrange your next step.</h3><p>Send a consultation or callback request to NorthStar’s team. Please keep medical details out of this form.</p>
+ {sent?<div role="status" className="ns-request-success"><h3>{preview?'Preview completed — nothing was sent.':'Request received.'}</h3><p>{preview?'This demonstration did not send your details to the office. On the live website, the request will use NorthStar’s existing inquiry service.':'Thank you.'}</p>{!preview&&<p>NorthStar’s team will contact you to discuss scheduling. An appointment is confirmed only when our team confirms it with you.</p>}<a href="tel:6313151400">Call 631-315-1400</a></div>:<><h3>Let’s arrange your next step.</h3><p>Send a consultation or callback request to NorthStar’s team. Please keep medical details out of this form.</p>
  <form onSubmit={submit}>
   <label>Your name<input name="name" autoComplete="name" required maxLength={100}/></label>
   <label>Email <span>(optional)</span><input name="email" type="email" autoComplete="email" maxLength={150}/></label>
-  <label>Phone<input name="phone" type="tel" autoComplete="tel" required maxLength={30}/></label>
+  <label>Phone<input name="phone" type="tel" autoComplete="tel" required maxLength={30} pattern="[+0-9() .-]{7,30}"/></label>
   <label>Preferred office<select name="preferredOffice" value={office} onChange={e=>onOffice(e.target.value as OfficeId)}>{offices.filter(o=>!o.comingSoon).map(o=><option key={o.id} value={o.id}>{o.name}</option>)}</select></label>
   <label>Request type<select name="requestType"><option>Consultation request</option><option>Please call me back</option></select></label>
   <label>Best time to reach you <span>(optional)</span><select name="contactTime"><option>No preference</option><option>Morning</option><option>Afternoon</option><option>Evening</option></select></label>
