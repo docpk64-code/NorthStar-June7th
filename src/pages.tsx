@@ -1,3 +1,4 @@
+import SingleImplantCase from './components/SingleImplantCase';
 import AdvancedImplantIllustration from './components/AdvancedImplantIllustration';
 import BoneGraftingVideo from './components/BoneGraftingVideo';
 import ProcedureTreatments from './components/ProcedureTreatments';
@@ -397,6 +398,8 @@ export function DentalImplantsPage() {
           and allow your dentist to check the fit and condition of your replacement teeth.
         </p>
       </div>
+
+      <SingleImplantCase />
 
       <div className="page-section">
         <p className="page-kicker">Am I a Candidate?</p>
