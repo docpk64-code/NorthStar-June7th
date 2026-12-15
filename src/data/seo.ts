@@ -41,6 +41,7 @@ export const doctorSchema = {
 export const medicalTopics: Record<string, string> = {
   '/dental-implants': 'Dental implant treatment',
   '/full-arch': 'Full-arch dental implant restoration',
+  '/segmented-full-arch-bridges': 'Segmented full-arch implant bridges and FP1 restorations',
   '/implant-cost-financing': 'Dental implant treatment',
   '/implant-treatment-examples': 'Dental implant treatment',
   '/wisdom-teeth': 'Wisdom tooth extraction',
