@@ -421,7 +421,7 @@
   {
     "slug": "gum-health-and-overall-health",
     "title": "Healthy Gums, Healthier You: Understanding the Mouth–Body Connection",
-    "summary": "Explore how gum health relates to diabetes and heart health—and what these connections mean for your daily care.",
+    "summary": "Explore how gum health relates to diabetes, heart health, and brain health—and what these connections mean for your daily care.",
     "category": "Oral & General Health",
     "lede": "Your oral health is part of your overall health. Gum disease can damage the tissues and bone supporting your teeth, and researchers continue to study how oral bacteria and inflammation interact with the rest of the body.",
     "takeaway": "Treating gum disease protects your mouth. Daily care, regular dental visits, and coordination with your physician belong in a broader plan for your health.",
@@ -453,9 +453,20 @@
         ]
       },
       {
+        "heading": "Brain health: an association, not a proven cause",
+        "paragraphs": [
+          "Studies have linked gum disease and oral infections with a higher likelihood of dementia, including Alzheimer’s disease. Researchers are investigating the roles of oral bacteria and inflammation, but these findings do not prove that gum disease causes dementia or that dental treatment prevents Alzheimer’s disease.",
+          "The relationship may work in both directions: memory and thinking difficulties can make daily oral care harder. Keep up with dental care, and ask for help with brushing and cleaning between teeth if needed."
+        ],
+        "sourceIndices": [
+          5
+        ]
+      },
+      {
         "heading": "Practical steps for a healthier mouth",
         "paragraphs": [
-          "Bleeding or swollen gums, persistent bad breath, loose teeth, or discomfort when chewing deserve a dental evaluation."
+          "Bleeding or swollen gums, persistent bad breath, loose teeth, or discomfort when chewing deserve a dental evaluation.",
+          "Also tell your dental team about persistent dry mouth, sores that do not heal, or changes in the tissues of your mouth. These symptoms can have several causes and deserve an examination; they do not, by themselves, diagnose a systemic disease. Share any changes in your health or medications so your dental and medical teams can coordinate care."
         ],
         "items": [
           "Brush twice daily with fluoride toothpaste and clean between your teeth regularly.",
@@ -463,7 +474,9 @@
           "Avoid tobacco and share your medical history and medications with your dental team."
         ],
         "sourceIndices": [
-          3
+          3,
+          6,
+          7
         ]
       },
       {
@@ -478,7 +491,7 @@
       {
         "heading": "About this synopsis",
         "paragraphs": [
-          "Based on Jamie Toop, DDS, with Rebecca Sorci, “The Oral-Systemic Link: Monsters in Your Mouth,” Inside Dentistry, October 2015, pages 80–83. This original patient summary supplements the article with current guidance from the American Heart Association, NIDCR, and FDA."
+          "Based on Jamie Toop, DDS, with Rebecca Sorci, “The Oral-Systemic Link: Monsters in Your Mouth,” Inside Dentistry, October 2015, pages 80–83. This original patient summary supplements the article with current guidance from the American Heart Association, NIDCR, the National Institute on Aging, MedlinePlus, and FDA."
         ],
         "sourceIndices": []
       }
@@ -499,6 +512,18 @@
       {
         "label": "FDA: Dental implants—what you should know",
         "url": "https://www.fda.gov/medical-devices/dental-devices/dental-implants-what-you-should-know"
+      },
+      {
+        "label": "National Institute on Aging: Large study links gum disease with dementia",
+        "url": "https://www.nia.nih.gov/news/large-study-links-gum-disease-dementia"
+      },
+      {
+        "label": "NIDCR: Dry mouth",
+        "url": "https://www.nidcr.nih.gov/health-info/dry-mouth"
+      },
+      {
+        "label": "MedlinePlus: Mouth sores",
+        "url": "https://medlineplus.gov/ency/article/003059.htm"
       }
     ],
     "treatment": {
@@ -511,6 +536,7 @@
       "smoking-vaping-and-implant-treatment"
     ],
     "status": "published",
-    "publishedAt": "2026-12-03"
+    "publishedAt": "2026-12-03",
+    "updatedAt": "2026-12-15"
   }
 ]
