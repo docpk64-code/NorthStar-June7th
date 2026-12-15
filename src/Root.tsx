@@ -29,6 +29,7 @@ const ImplantExamplesPage = lazy(() => import('./ImplantPatientPages').then(m =>
 const AboutPage = lazy(() => import('./pages').then(m => ({ default: m.AboutPage })));
 const ProceduresPage = lazy(() => import('./pages').then(m => ({ default: m.ProceduresPage })));
 const DentalImplantsPage = lazy(() => import('./pages').then(m => ({ default: m.DentalImplantsPage })));
+const SegmentedBridgesPage = lazy(() => import('./SegmentedBridgesPage'));
 const FullArchPage = lazy(() => import('./pages').then(m => ({ default: m.FullArchPage })));
 const WisdomTeethPage = lazy(() => import('./pages').then(m => ({ default: m.WisdomTeethPage })));
 const SedationPage = lazy(() => import('./pages').then(m => ({ default: m.SedationPage })));
@@ -64,6 +65,7 @@ const ROUTES: Record<string, React.ReactElement> = {
   '/procedures': <ProceduresPage />,
   '/dental-implants': <DentalImplantsPage />,
   '/full-arch': <FullArchPage />,
+  '/segmented-full-arch-bridges': <SegmentedBridgesPage />,
   '/implant-cost-financing': <ImplantFinancingPage />,
   '/implant-treatment-examples': <ImplantExamplesPage />,
   '/wisdom-teeth': <WisdomTeethPage />,

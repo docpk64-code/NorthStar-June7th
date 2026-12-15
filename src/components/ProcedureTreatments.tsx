@@ -1,4 +1,5 @@
 import SmilePreviewInvite from './SmilePreviewInvite';
+import SegmentedBridgeFeature from './SegmentedBridgeFeature';
 import SiteLink from './SiteLink';
 import '../styles/procedureTreatments.css';
 
@@ -35,6 +36,7 @@ export default function ProcedureTreatments() {
         </SiteLink>)}
       </div>
     </section>
+    <SegmentedBridgeFeature />
     <SmilePreviewInvite />
   </div>;
 }
