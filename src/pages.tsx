@@ -1,3 +1,4 @@
+import './styles/homeCare.css';
 import SingleImplantCase from './components/SingleImplantCase';
 import AdvancedImplantIllustration from './components/AdvancedImplantIllustration';
 import BoneGraftingVideo from './components/BoneGraftingVideo';
@@ -884,6 +885,12 @@ export function PatientInfoPage() {
       title="Patient Information"
       subtitle="Everything you need to know before, during, and after your appointment at NorthStar."
     >
+      <aside className="hc-entry">
+        <p className="page-kicker">After Your New Teeth</p>
+        <h2>Home Care for Your New Teeth</h2>
+        <p>Watch our water-flosser demonstration and review the daily routine for your fixed implant-supported smile.</p>
+        <SiteLink href="/home-care/">Explore your home-care guide →</SiteLink>
+      </aside>
       <div className="page-section">
         <p className="page-kicker">New Patients</p>
         <h2>What to Bring to Your First Visit</h2>

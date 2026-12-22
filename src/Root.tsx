@@ -16,6 +16,8 @@ import { articles, articlePath } from './data/education';
 const EducationLibraryPage = lazy(() => import('./EducationPages').then(m => ({ default: m.EducationLibraryPage })));
 const EducationArticlePage = lazy(() => import('./EducationPages').then(m => ({ default: m.EducationArticlePage })));
 
+const HomeCarePage = lazy(() => import('./HomeCarePage'));
+
 const SmilePreviewPage = lazy(() => import('./SmilePreviewPage'));
 
 const IntakePage = lazy(() => import('./IntakePage'));
@@ -71,6 +73,7 @@ const ROUTES: Record<string, React.ReactElement> = {
   '/wisdom-teeth': <WisdomTeethPage />,
   '/sedation': <SedationPage />,
   '/patient-information': <PatientInfoPage />,
+  '/home-care': <HomeCarePage />,
   '/patient-forms': <PatientFormsPage />,
   '/patient-forms/consent/oral-surgery': <ConsentPage slug="oral-surgery" />,
   '/patient-forms/new-patient': <IntakePage />,

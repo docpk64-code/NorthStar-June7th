@@ -34,7 +34,7 @@ const ROUTES = [
   '/areas/smithtown', '/areas/huntington', '/areas/dix-hills', '/areas/hauppauge', '/areas/kings-park', '/areas/northport', '/areas/melville',
   '/about', '/procedures', '/dental-implants', '/full-arch', '/segmented-full-arch-bridges', '/wisdom-teeth',
   '/implant-cost-financing', '/implant-treatment-examples',
-  '/sedation', '/patient-information', '/patient-forms', '/patient-forms/hipaa', '/patient-forms/new-patient', '/patient-forms/consent/oral-surgery', '/patient-forms/consent/all-on-x', '/patient-forms/consent/subperiosteal', '/technology',
+  '/sedation', '/home-care', '/patient-information', '/patient-forms', '/patient-forms/hipaa', '/patient-forms/new-patient', '/patient-forms/consent/oral-surgery', '/patient-forms/consent/all-on-x', '/patient-forms/consent/subperiosteal', '/technology',
   '/contact', '/locations',
   '/procedure/tooth-extractions', '/procedure/bone-grafting',
   '/procedure/sinus-lifts', '/procedure/implant-placement',

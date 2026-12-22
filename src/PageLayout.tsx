@@ -20,6 +20,7 @@ const menuItems = [
   { label: 'Wisdom Teeth', href: '/wisdom-teeth' },
   { label: 'Sedation', href: '/sedation' },
   { label: 'Patient Info', href: '/patient-information' },
+  { label: 'Home Care', href: '/home-care' },
   { label: 'Technology', href: '/technology' },
   { label: 'Contact', href: '/contact' },
   { label: 'Locations', href: '/locations' },
