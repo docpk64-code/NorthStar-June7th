@@ -38,6 +38,10 @@ export const dentalImplantFaqs: Faq[] = [
     q: 'Where can I get dental implants with NorthStar?',
     a: `NorthStar sees implant patients in ${OFFICES}. A Brooklyn office at 32 Court Street opens January 4, 2027. Call ${PHONE} or request a consultation online.`,
   },
+  {
+    q: 'Where can I get a second opinion about complex dental implants on Long Island?',
+    a: 'Dr. Peter R. Kampf, DDS, evaluates complex implant cases at NorthStar in Commack, including severe bone loss and problems with previous implants. Bring any X-rays and treatment plans you have to 283 Commack Road, Suite 130.',
+  },
 ];
 
 export const fullArchFaqs: Faq[] = [
@@ -65,6 +69,10 @@ export const fullArchFaqs: Faq[] = [
     q: 'What should my full-arch estimate include?',
     a: 'Ask which teeth you will receive first, when you can test the design, what happens if you want changes, and which follow-up visits, adjustments, repairs, and remakes are included in your written estimate.',
   },
+  {
+    q: 'What are my alternatives to a single All-on-X bridge?',
+    a: 'Depending on which teeth can be kept and where implants can be placed, options may include several shorter fixed bridges or a removable implant-supported overdenture. Ask how each design would affect cleaning, repairs and the cost of future maintenance.',
+  },
 ];
 
 export const costFinancingFaqs: Faq[] = [
@@ -73,8 +81,8 @@ export const costFinancingFaqs: Faq[] = [
     a: 'Cost depends on how many teeth are being replaced, the type of restoration, and whether your plan includes procedures such as extractions or bone grafting. After your evaluation, ask for a written, itemized estimate.',
   },
   {
-    q: 'What will my first visit cost?',
-    a: `Your consultation and CBCT scan are included for $199 total. Treatment fees are quoted separately after your evaluation.`,
+    q: 'Does the $199 implant consultation include a 3D scan?',
+    a: 'Yes. At NorthStar, $199 covers the consultation and a 3D cone beam CT (CBCT) scan together. Treatment is quoted separately after your evaluation.',
   },
   {
     q: 'What should an implant estimate include?',
@@ -106,6 +114,10 @@ export const sedationFaqs: Faq[] = [
   {
     q: 'How is sedation kept safe?',
     a: 'Your medical history, medications, and allergies are reviewed beforehand, and you receive pre-operative instructions. During treatment your blood pressure, heart rate, oxygen saturation, and breathing are monitored, with emergency equipment immediately available.',
+  },
+  {
+    q: 'Can I have full-arch implant surgery under general anesthesia?',
+    a: 'NorthStar offers general anesthesia with a qualified anesthesia provider when appropriate. Tell us about your health history, medications and previous experiences with anesthesia. Call 631-315-1400 to discuss which office can accommodate your procedure.',
   },
 ];
 
@@ -141,6 +153,10 @@ export const boneLossFaqs: Faq[] = [
     q: 'I was told I am not a candidate for implants. Should I get a second opinion?',
     a: 'A no from one provider is not necessarily the final answer. Dr. Kampf evaluates complex cases, including patients who have been turned away elsewhere.',
   },
+  {
+    q: 'Where can I get a second opinion about implants if I have severe bone loss?',
+    a: 'You can request an evaluation with Dr. Kampf in Briarwood, Manhattan or Commack. Bring any prior scans and the plan you were given. Ask where bone is limited, whether grafting would help and what alternatives might work for your jaw.',
+  },
 ];
 
 export const failedImplantFaqs: Faq[] = [
@@ -155,6 +171,10 @@ export const failedImplantFaqs: Faq[] = [
   {
     q: 'What is peri-implantitis?',
     a: 'Peri-implantitis is an inflammatory condition affecting the gum and bone around an implant, similar to gum disease around natural teeth. Without treatment it can lead to progressive bone loss and implant failure.',
+  },
+  {
+    q: 'Can NorthStar evaluate an All-on-4 bridge placed by another dentist?',
+    a: 'Yes. Dr. Kampf can check whether the issue involves the bridge, its screws, the implants or the surrounding tissues. The findings determine whether repair is possible. If the bridge feels loose or painful, call promptly. Bring your implant records if available.',
   },
 ];
 
@@ -205,5 +225,9 @@ export const homeFaqs: Faq[] = [
   {
     q: 'How will you keep me comfortable?',
     a: 'Treatment is done with local anesthesia, and options such as nitrous oxide, oral sedation, and IV sedation are available. We explain what to expect and review recovery before you go home.',
+  },
+  {
+    q: 'Can I get a second opinion before having all my teeth removed?',
+    a: 'Yes. Bring your proposed treatment plan and any recent X-rays. Ask Dr. Kampf which teeth might be kept, why removal was recommended and how keeping teeth could change your options. Call 631-315-1400 to request a consultation.',
   },
 ];
