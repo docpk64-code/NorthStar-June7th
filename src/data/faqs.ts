@@ -183,6 +183,14 @@ export const homeFaqs: Faq[] = [
     a: `We see patients in ${OFFICES}, Monday–Saturday 9am–8pm and Sunday by appointment. A Brooklyn office at 32 Court Street opens January 4, 2027. One phone number reaches every office: ${PHONE}.`,
   },
   {
+    q: 'Is the Melville office still open?',
+    a: `No. Our Long Island office is now at 283 Commack Road, Suite 130, Commack, NY 11725. Call ${PHONE} to schedule a visit.`,
+  },
+  {
+    q: 'Does the online form book an appointment?',
+    a: `The form requests a callback. Your appointment is confirmed once our team agrees on a time and office with you. You can also call ${PHONE}.`,
+  },
+  {
     q: 'Who will I see?',
     a: 'Implant care is led by Dr. Peter R. Kampf, DDS, a 1992 graduate of NYU College of Dentistry with a fellowship in Oral and Maxillofacial Surgery at Columbia Presbyterian Medical Center and a two-year fellowship in Implant Dentistry at Brookdale Medical Center.',
   },
@@ -192,7 +200,7 @@ export const homeFaqs: Faq[] = [
   },
   {
     q: 'What will my first visit cost?',
-    a: `Your consultation and CBCT scan are included for $199 total. Treatment fees are quoted separately after your evaluation. After your evaluation, ask for a written, itemized estimate.`,
+    a: `The $199 fee covers your consultation and 3D cone beam CT (CBCT) scan. Treatment costs are separate. Ask for a written, itemized estimate after your evaluation.`,
   },
   {
     q: 'How will you keep me comfortable?',
