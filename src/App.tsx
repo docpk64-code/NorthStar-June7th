@@ -1,3 +1,4 @@
+import MedicalApproachFeature from './components/MedicalApproachFeature';
 import { EducationHome } from './components/EducationCards';
 import PatientResultsPreview from './components/PatientResultsPreview';
 import { SmilePrototypeInvite } from './components/FullArchPrototype';
@@ -308,6 +309,7 @@ export default function App() {
           <div className="nj-guide-copy"><p className="pp-eyebrow">A familiar star. A personal journey.</p><h2>You don’t need all the answers.<br /><em>Just a place to start.</em></h2><p>We’re here to listen, help you understand your options, and plan the next step together.</p><p className="nj-signature">Guiding patients one smile at a time.</p><div className="nj-guide-meta"><span>Briarwood</span><span>Manhattan</span><span>Commack</span><span>Brooklyn · Opening Jan 4, 2027</span></div></div>
         </div>
       </section>
+      <MedicalApproachFeature />
       <section className="pp-doctor pp-section" id="meet-your-implant-dentist">
         <div className="pp-shell pp-doctor-grid">
           <div className="pp-doctor-image"><img src={doctorPhoto} alt="Dr. Peter Kampf" width="760" height="1013" loading="lazy" decoding="async" /></div>

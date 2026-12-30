@@ -53,7 +53,7 @@ export const medicalTopics: Record<string, string> = {
   '/procedure/ridge-preservation': 'Alveolar ridge preservation',
   '/procedure/restorative-coordination': 'Implant restoration',
   '/procedure/full-mouth-reconstruction': 'Full mouth reconstruction',
-  '/procedure/oral-medicine-pathology': 'Oral biopsy',
+  '/procedure/oral-medicine-pathology': 'Oral medicine, oral biopsy, and medically focused dental care',
   '/procedure/pre-prosthetic-surgery': 'Pre-prosthetic oral surgery',
   '/procedure/impacted-unerupted-teeth': 'Impacted tooth management',
   '/procedure/maxillary-expansion-marpe': 'Miniscrew-assisted rapid palatal expansion (MARPE)',
