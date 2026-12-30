@@ -1,3 +1,4 @@
+import './components/medicalApproach.css';
 import './styles/homeCare.css';
 import SingleImplantCase from './components/SingleImplantCase';
 import AdvancedImplantIllustration from './components/AdvancedImplantIllustration';
@@ -36,6 +37,13 @@ export function AboutPage() {
         <p>Dr. Peter Kampf and the NorthStar team begin with a conversation about your concerns and treatment goals. At your consultation, we review your options, explain the stages of care, and give you time to ask questions before deciding how to proceed.</p>
       </div>
 
+      <section className="ns-medical-note" aria-labelledby="about-medical-title">
+        <p className="page-kicker">Dentistry as Healthcare</p>
+        <h2 id="about-medical-title">Your mouth is part of your medical health.</h2>
+        <p>Dr. Peter Kampf, DDS, and the NorthStar team bring a whole-patient perspective to dental care. We consider medical conditions, medications, and treatment history when planning oral rehabilitation, and coordinate with your physicians when appropriate.</p>
+        <p>Alongside implant care, we evaluate and manage oral manifestations of systemic disease and oral complications related to cancer treatment, biologic therapies, and long-term corticosteroid use.</p>
+        <SiteLink href="/procedure/oral-medicine-pathology/">Learn about our oral medicine services →</SiteLink>
+      </section>
       <div className="page-section" style={{ position: 'relative' }}>
         <div
           style={{
@@ -536,6 +544,13 @@ export function FullArchPage() {
         <p>Conventional implants, advanced anchorage techniques, and removable designs address different needs. The number and position of implants, need for grafting, and timing of temporary teeth depend on your examination, 3D imaging, and restorative plan.</p>
       </div>
 
+      <section className="ns-medical-note" id="medical-approach" aria-labelledby="full-arch-medical-title">
+        <p className="page-kicker">A Medical Approach to Full-Arch Care</p>
+        <h2 id="full-arch-medical-title">We plan for your health, as well as your new teeth.</h2>
+        <p>Your consultation includes a review of your health history, current medications, prior treatments, and oral examination. We consider factors relevant to surgery, anesthesia, healing, and long-term maintenance before recommending a full-arch plan.</p>
+        <p>If you have a systemic illness, cancer-treatment history, or take biologics or long-term corticosteroids, we coordinate with your treating physicians when indicated. Additional records, testing, medical input, or changes to treatment timing may be needed. Implant suitability and timing are individual decisions.</p>
+        <SiteLink href="/procedure/oral-medicine-pathology/">Explore care for medically complex oral health needs →</SiteLink>
+      </section>
       <FullArchPrototype />
       <EducationRelated slugs={['why-we-use-smile-prototypes', 'what-permanent-teeth-means', 'cleaning-under-an-implant-bridge']} />
       <FullArchOptions />
@@ -2518,77 +2533,55 @@ export function FullMouthReconPage() {
 export function OralMedPathologyPage() {
   return (
     <PageLayout
-      kicker="Diagnostic Care"
-      title="Oral Medicine & Pathology — Biopsies"
-      subtitle="Evaluation and biopsy services for oral lesions, soft tissue changes, and pathology screening."
+      kicker="Oral Medicine & Pathology"
+      title="Medically Focused Oral Care"
+      subtitle="Care for the mouth in the context of your overall health, medical treatment, and medications."
+      description="NorthStar evaluates and manages oral manifestations of systemic disease, cancer-treatment complications, and medication-related oral problems, alongside oral biopsy services."
+      ctaLabel="Request an Oral Health Evaluation"
+      ctaHref="/contact/#consultation"
     >
-      <div className="page-section">
-        <p className="page-kicker">Overview</p>
-        <h2>About This Procedure</h2>
-        <p>
-          Oral medicine and pathology encompasses the diagnosis and management
-          of diseases affecting the mouth, jaw, and surrounding structures. This
-          includes the evaluation of unusual lesions, growths, discolorations,
-          ulcers, or changes in the oral tissues that may require further
-          investigation. Early detection of abnormal changes in the oral cavity
-          is critical — many serious conditions, including oral cancer, are far
-          more treatable when identified at an early stage.
-        </p>
-        <p>
-          At NorthStar, our surgeons are trained to recognize, evaluate, and
-          biopsy suspicious oral lesions. A biopsy involves removing a small
-          sample of tissue from the area of concern and sending it to an oral
-          pathology laboratory for microscopic analysis. This is the definitive
-          way to determine whether a lesion is benign, pre-malignant, or
-          malignant, and to guide appropriate treatment.
-        </p>
-      </div>
-      <div className="page-section">
-        <p className="page-kicker">The Process</p>
-        <h2>What to Expect</h2>
-        <p>
-          The evaluation begins with a thorough clinical examination of your
-          oral tissues, including the lips, tongue, cheeks, gums, palate, and
-          floor of the mouth. If a lesion or abnormality is identified that
-          warrants further investigation, a biopsy is recommended. The procedure
-          is performed under local anesthesia and typically takes only a few
-          minutes. A small tissue sample is carefully excised and sent to a
-          board-certified oral pathologist for analysis.
-        </p>
-        <p>
-          Results are typically available within one to two weeks. Our team will
-          contact you promptly to discuss the findings and, if necessary,
-          outline the next steps in your care. Most biopsies return benign
-          results, but the peace of mind that comes from a confirmed diagnosis —
-          and the life-saving potential of early detection when something is
-          found — makes this a profoundly important step for patients with
-          suspicious oral changes.
-        </p>
-      </div>
-      <div className="page-section">
-        <p className="page-kicker">Outcomes</p>
-        <h2>Results & Long-Term Care</h2>
-        <p>
-          For benign findings, patients are typically monitored over time to
-          ensure the lesion does not change or recur. For pre-malignant or
-          malignant findings, prompt referral and coordinated care with the
-          appropriate specialists is arranged. Oral cancer survival rates are
-          significantly higher when the disease is caught early — which is why
-          routine oral cancer screening and prompt evaluation of any unusual
-          oral changes are so important.
-        </p>
-      </div>
-      <div className="page-section">
-        <p className="page-kicker">Ready to Learn More?</p>
-        <h2>Schedule a Consultation</h2>
-        <p>
-          If you or your dentist has noticed an unusual sore, growth,
-          discoloration, or change in your oral tissues that has not resolved
-          within two weeks, please do not delay in seeking an evaluation. At
-          NorthStar, we take oral pathology seriously and are committed to
-          providing thorough, compassionate diagnostic care. Contact us to
-          schedule an appointment.
-        </p>
+      <section className="page-section">
+        <p className="page-kicker">A Whole-Patient Perspective</p>
+        <h2>Medical understanding. Dental care.</h2>
+        <p>At NorthStar, we look beyond an individual tooth. Dr. Peter Kampf, DDS, and the team evaluate and manage conditions affecting the mouth in the context of systemic disease, cancer care, and medication use. We coordinate with your physicians and arrange specialty referral when your needs call for it.</p>
+      </section>
+      <section className="page-section" id="systemic-disease">
+        <p className="page-kicker">The Mouth–Body Connection</p>
+        <h2>Oral manifestations of systemic disease</h2>
+        <p>Changes in the mouth can accompany conditions elsewhere in the body. We assess persistent sores, mucosal changes, oral inflammation, dry mouth, and related dental concerns alongside your health history. An oral finding can have several possible causes; examination and appropriate investigation guide the next step.</p>
+      </section>
+      <section className="page-section" id="cancer-related-oral-care">
+        <p className="page-kicker">Before, During & After Cancer Treatment</p>
+        <h2>Oral care that supports your cancer-care plan</h2>
+        <p>We provide dental evaluation and management of oral complications related to cancer treatment, working with your oncology team when indicated. Our role is supportive oral and dental care within your wider medical treatment plan.</p>
+        <div className="ns-medical-stages">
+          <article><h3>Before treatment</h3><p>Review dental and oral health, identify potential sources of infection or irritation, and coordinate necessary care and healing time with your oncology team.</p></article>
+          <article><h3>During treatment</h3><p>Evaluate and help manage concerns such as mouth sores, mucositis, dry mouth, and oral infections. Dental procedures are planned with attention to your current treatment and medical status.</p></article>
+          <article><h3>After treatment</h3><p>Continue preventive care and monitor ongoing oral effects. Discuss restorative needs and individualized rehabilitation once your medical and oral health allow.</p></article>
+        </div>
+        <p>Chemotherapy and head-and-neck radiation can have different oral effects. Prior radiation exposure and other treatment details are important when assessing future dental surgery or implant options.</p>
+      </section>
+      <section className="page-section" id="medication-related-oral-care">
+        <p className="page-kicker">Medications Matter</p>
+        <h2>Chemotherapy, biologics & long-term corticosteroids</h2>
+        <p>Tell us about every medication you take, including biologic therapies used for cancer or inflammatory and autoimmune conditions. Oral effects vary by drug and may include sores, mucosal inflammation, dry mouth, or infection-related concerns.</p>
+        <p>For patients taking long-term corticosteroids, we review dose and duration, infection and healing considerations, and any need for input from the prescribing clinician before dental treatment. Your medication history also informs full-arch surgical planning.</p>
+        <p><strong>Do not stop or change prescribed medication on your own.</strong> Any adjustment is coordinated with the clinician managing that medication.</p>
+      </section>
+      <section className="page-section" id="oral-biopsy">
+        <p className="page-kicker">Diagnosis & Follow-Up</p>
+        <h2>Oral lesions, biopsies & pathology</h2>
+        <p>We examine unexplained sores, growths, discolorations, and other tissue changes. When indicated, a biopsy provides tissue for laboratory assessment by a pathologist. We explain the findings and coordinate monitoring, treatment, or referral as appropriate.</p>
+        <p>A suspicious lesion or a sore that persists needs evaluation. Patients receiving cancer treatment or immune-modifying medications should contact their care team promptly about new or worsening oral symptoms.</p>
+      </section>
+      <section className="ns-medical-note" aria-labelledby="medical-visit-title">
+        <h2 id="medical-visit-title">Help us understand your complete health picture.</h2>
+        <p>Bring an up-to-date medication list, details of current or past cancer treatment, and contact information for your treating physicians. Relevant medical records help us coordinate your care.</p>
+        <SiteLink href="/contact/">Request an oral health evaluation →</SiteLink>
+        <p>Considering new teeth? <SiteLink href="/full-arch/">Explore our medically informed full-arch approach →</SiteLink></p>
+      </section>
+      <div className="ns-medical-sources">
+        <p><strong>Patient education:</strong> <a href="https://www.nidcr.nih.gov/health-info/cancer-treatments" target="_blank" rel="noopener noreferrer">NIDCR: Cancer Treatments & Oral Health</a> · <a href="https://www.cancer.gov/about-cancer/treatment/side-effects/mouth-throat/oral-complications-pdq" target="_blank" rel="noopener noreferrer">National Cancer Institute: Oral Complications of Cancer Therapies</a></p>
       </div>
     </PageLayout>
   );
